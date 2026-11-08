@@ -4,7 +4,6 @@
 // Grafico-alvo inicial: 60K trades. Aplicacao em WIN/WDO deve ser individual.
 // Sem ordens; sem automacao; sem integracao com Giroscopio nesta versao.
 // Referencia: Manual NTSL 4.4, SMA (secao 20.111) e AvgTrueRange (20.22).
-// SHA-256: f0c2ae55e8e056934854bd25bde46c17d661bd05036f96706700d6e2e2f5b38d
 // Commit de referencia (base): 93e9a17843c4a13b23ba6f7040a2327775b57912
 
 input
