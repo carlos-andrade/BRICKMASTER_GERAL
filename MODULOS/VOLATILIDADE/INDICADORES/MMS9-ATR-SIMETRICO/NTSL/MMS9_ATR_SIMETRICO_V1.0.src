@@ -1,0 +1,35 @@
+// BRICKMASTER RAIZ
+// ID: BM_VOL_MMS9_ATR_SIMETRICO_001
+// Indicador experimental: MMS 9 com bandas simetricas por ATR.
+// Grafico-alvo inicial: 60K trades. Aplicacao em WIN/WDO deve ser individual.
+// Sem ordens; sem automacao; sem integracao com Giroscopio nesta versao.
+// Referencia: Manual NTSL 4.4, SMA (secao 20.111) e AvgTrueRange (20.22).
+// SHA-256: f0c2ae55e8e056934854bd25bde46c17d661bd05036f96706700d6e2e2f5b38d
+// Commit de referencia (base): 93e9a17843c4a13b23ba6f7040a2327775b57912
+
+input
+  PeriodoMedia(9);
+  PeriodoATR(9);
+  Multiplicador(1.0);
+
+var
+  mediaCentral : Float;
+  volatilidadeATR : Float;
+  bandaSuperior : Float;
+  bandaInferior : Float;
+
+begin
+  mediaCentral := SMA(PeriodoMedia, 0, 0);
+  volatilidadeATR := AvgTrueRange(PeriodoATR, 0);
+
+  bandaSuperior := mediaCentral + (volatilidadeATR * Multiplicador);
+  bandaInferior := mediaCentral - (volatilidadeATR * Multiplicador);
+
+  Plot(mediaCentral);
+  Plot2(bandaSuperior);
+  Plot3(bandaInferior);
+
+  SetPlotWidth(1, 2);
+  SetPlotWidth(2, 1);
+  SetPlotWidth(3, 1);
+end;
