@@ -16,7 +16,7 @@ RASTREABILIDADE: historico Git e commits referenciados
 ESCOPO: Catalogar cada família de indicador de volatilidade em pasta própria
 OBJETIVO: Separar ciclo de vida, código, especificação e evidências por indicador
 DEPENDENCIAS: MODULOS/VOLATILIDADE/README.md
-SHA-256-CANONICO: b65e026dbbe471161739fd0a44b9d742500f88737cb0ad169f92ad1a9094ff1f
+SHA-256-CANONICO: 305090daddd35827b3abd54223b383ce58f0129f4a935b4f319ae3a9f02e1911
 COMMIT-DE-REFERENCIA: 8f69fba6e8abf8fb5db748755705552d92f5d0b9
 -->
 # Catálogo de indicadores de volatilidade
@@ -35,6 +35,7 @@ Em revisão. Esta árvore representa organização documental, não prova de imp
 |---|---|---|
 | [RV-60K](RV-60K/README.md) | Volatilidade realizada acumulada intradiária | Experimental; código e comparação numérica documentados |
 | [IV-WIN](IV-WIN/README.md) | Volatilidade implícita contextual do Mini Índice | Experimental; especificação documental, fonte ainda por confirmar |
+| [MMS9-ATR-SIMETRICO](MMS9-ATR-SIMETRICO/README.md) | MMS 9 com bandas simétricas por ATR(9), multiplicador 1,0 | Experimental; NTSL preparado, compilação Profit pendente |
 | [DESVIO-PADRAO-HISTORICO](DESVIO-PADRAO-HISTORICO/README.md) | Desvio-padrão histórico | Candidato documental |
 | [PARKINSON](PARKINSON/README.md) | Estimador Parkinson | Candidato documental |
 | [GARMAN-KLASS](GARMAN-KLASS/README.md) | Estimador Garman–Klass | Candidato documental |

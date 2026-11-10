@@ -1,0 +1,34 @@
+// BRICKMASTER RAIZ
+// ID: BM_VOL_MMS9_ATR_SIMETRICO_001
+// Versao 1.1: MMS 9 com bandas simetricas por ATR de Wilder.
+// Grafico-alvo inicial: 60K trades. Aplicacao em WIN/WDO individual.
+// Sem ordens, automacao ou integracao com Giroscopio.
+// Manual NTSL 4.4: SMA secao 20.111; AvgTrueRange secao 20.22.
+// AvgTrueRange tipo 2 = kaWelles (suavizacao de Welles Wilder).
+
+input
+  PeriodoMedia(9);
+  PeriodoATR(9);
+  Multiplicador(1.0);
+
+var
+  mediaCentral : Float;
+  volatilidadeATR : Float;
+  bandaSuperior : Float;
+  bandaInferior : Float;
+
+begin
+  mediaCentral := SMA(PeriodoMedia, 0, 0);
+  volatilidadeATR := AvgTrueRange(PeriodoATR, 2);
+
+  bandaSuperior := mediaCentral + (volatilidadeATR * Multiplicador);
+  bandaInferior := mediaCentral - (volatilidadeATR * Multiplicador);
+
+  Plot(mediaCentral);
+  Plot2(bandaSuperior);
+  Plot3(bandaInferior);
+
+  SetPlotWidth(1, 2);
+  SetPlotWidth(2, 1);
+  SetPlotWidth(3, 1);
+end;
