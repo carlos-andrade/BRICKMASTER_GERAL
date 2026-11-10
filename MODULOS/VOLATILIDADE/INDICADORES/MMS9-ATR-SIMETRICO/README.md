@@ -14,7 +14,7 @@ COMMIT DE REFERENCIA (BASE DEVELOP): 93e9a17843c4a13b23ba6f7040a2327775b57912
 # MMS 9 com Bandas Simétricas por ATR
 
 **ID:** BM-VOL-MMS9-ATR-001  
-**Versão:** 0.1.0  
+**Versão:** 1.1.0 (com V1.0 preservada)  
 **Estado:** EXPERIMENTAL — NÃO COMPILADO NO PROFIT  
 **Gráfico-alvo inicial:** 60K trades  
 **Escopo:** indicador visual isolado; sem ordens e sem integração com o Giroscópio.
@@ -36,9 +36,19 @@ Plotar uma média móvel simples de 9 períodos e duas bandas equidistantes, cuj
 | Multiplicador | 1,0 |
 | Bandas | Simétricas |
 
+## Variantes NTSL
+
+- **V1.0:** `AvgTrueRange(9, 0)` — média aritmética do True Range, preservada como baseline.
+- **V1.1:** `AvgTrueRange(9, 2)` — suavização de Welles Wilder, variante ATR clássica adotada para validação principal.
+
+A V1.1 é a versão candidata para validação. Nenhuma das variantes está compilada ou validada no Profit.
+
 ## Artefactos
 
-- Código NTSL: [`NTSL/MMS9_ATR_SIMETRICO_V1.0.src`](NTSL/MMS9_ATR_SIMETRICO_V1.0.src)
+- Código NTSL V1.1: [`NTSL/MMS9_ATR_SIMETRICO_V1.1.src`](NTSL/MMS9_ATR_SIMETRICO_V1.1.src)
+- Código NTSL V1.0: [`NTSL/MMS9_ATR_SIMETRICO_V1.0.src`](NTSL/MMS9_ATR_SIMETRICO_V1.0.src)
+- Especificação V1.1: [`ESPECIFICACAO_V1.1.md`](ESPECIFICACAO_V1.1.md)
+- Plano de testes V1.1: [`TESTES_V1.1.md`](TESTES_V1.1.md)
 - Especificação: [`ESPECIFICACAO.md`](ESPECIFICACAO.md)
 - Plano de testes: [`TESTES.md`](TESTES.md)
 - Histórico: [`CHANGELOG.md`](CHANGELOG.md)
