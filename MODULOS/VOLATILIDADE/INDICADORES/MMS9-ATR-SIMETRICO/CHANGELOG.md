@@ -13,6 +13,15 @@ COMMIT DE REFERENCIA (BASE DEVELOP): 93e9a17843c4a13b23ba6f7040a2327775b57912
 
 # Changelog — MMS 9 ATR Simétrico
 
+## 1.1.0 — 2026-11-10
+
+- Adicionada variante NTSL com `AvgTrueRange(9, 2)`, tipo Welles Wilder.
+- Mantida V1.0 com tipo 0 (média aritmética) para preservar histórico.
+- Reforçada distinção documental entre ATR aritmético e ATR de Wilder.
+- Compilação e testes no Profit continuam pendentes.
+
+## 0.1.0 — 2026-11-08
+
 ## 0.1.0 — 2026-11-08
 
 - Criada a especificação inicial com SMA(9) do fechamento.
