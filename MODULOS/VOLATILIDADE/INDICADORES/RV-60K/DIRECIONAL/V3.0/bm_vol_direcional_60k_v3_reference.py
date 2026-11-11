@@ -95,11 +95,18 @@ def ewma_prior_scales(values: Sequence[Optional[float]],
 
 
 def efficiency_ratio(values: Sequence[Optional[float]], end_inclusive: int,
-                     window: int) -> Optional[float]:
-    """ER on the last N valid returns ending at end_inclusive."""
+                     window: int, sessions: Optional[Sequence[object]] = None
+                     ) -> Optional[float]:
+    """ER on the last N valid returns, restricted to the current session."""
     if window < 1 or end_inclusive < 0:
         raise ValueError("window must be positive and end index non-negative")
-    sample = [v for v in values[:end_inclusive + 1] if v is not None]
+    current_session = sessions[end_inclusive] if sessions is not None else None
+    sample = [
+        v for i, v in enumerate(values[:end_inclusive + 1])
+        if v is not None and (
+            sessions is None or sessions[i] == current_session
+        )
+    ]
     if len(sample) < window:
         return None
     sample = sample[-window:]
@@ -110,8 +117,15 @@ def efficiency_ratio(values: Sequence[Optional[float]], end_inclusive: int,
 
 
 def semivariances(values: Sequence[Optional[float]], end_inclusive: int,
-                  window: int) -> tuple[Optional[float], Optional[float]]:
-    sample = [v for v in values[:end_inclusive + 1] if v is not None]
+                  window: int, sessions: Optional[Sequence[object]] = None
+                  ) -> tuple[Optional[float], Optional[float]]:
+    current_session = sessions[end_inclusive] if sessions is not None else None
+    sample = [
+        v for i, v in enumerate(values[:end_inclusive + 1])
+        if v is not None and (
+            sessions is None or sessions[i] == current_session
+        )
+    ]
     if len(sample) < window:
         return None, None
     sample = sample[-window:]
@@ -153,12 +167,12 @@ def build_metrics(closes: Sequence[float], sessions: Sequence[object],
         ewma_scale = ewma[i]
         consensus = consensus_scale((mad, ewma_scale, rms))
         z = ret / consensus if ret is not None and consensus else None
-        er = efficiency_ratio(returns, i, er_window) if ret is not None else None
+        er = efficiency_ratio(returns, i, er_window, sessions) if ret is not None else None
         directional = z * er if z is not None and er is not None else None
         short = scale_rms(returns, i, short_window)
         long = scale_rms(returns, i, long_window)
         vol_ratio = short / long if short is not None and long else None
-        down, up = semivariances(returns, i, er_window) if ret is not None else (None, None)
+        down, up = semivariances(returns, i, er_window, sessions) if ret is not None else (None, None)
         output.append(BarMetrics(
             ret, mad, ewma_scale, rms, consensus, z, er, directional,
             vol_ratio, down, up
