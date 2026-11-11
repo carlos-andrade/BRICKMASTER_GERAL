@@ -21,10 +21,10 @@ tipo: REFERENCIA_MATEMATICA_INDEPENDENTE
 versao: 1.0.0
 estado: EXPERIMENTAL — REFERENCIA SINTETICA
 data: 2026-11-11
-commit_referencia: 07afef5a50b13e797e777a6ce3bdc5481c7060cf
-sha256_codigo: 28a0c66d74cf45d7149563b8837ca30e00367598fb4b8e7e304339713df4cba4
-sha256_testes: bb40c4d3ea45660c58da950ef91f86d9619b697bf52cb1bc8bd3eeca2b0b13af
-sha256_documento: 13bc47ca01a6dc2e85cc5abb71232104fad18464a3a5940143538e62b0b808e9
+commit_referencia: afd31c9776b87272f7c96dea9ac85a84ef78ecdb
+sha256_codigo: a8e564e861f23dc5de59462be57dd8063a95927323f83f316614ba2ce2e03c36
+sha256_testes: 82572efc8531dc57bf7815e293ca281f4a32f834d86b97efad7adfc2bbaf6444
+sha256_documento: 82c2e5d1a9f101c89dfe8f4ac24adffc6765d4a43d98818295b035f4f31ec28e
 ---
 
 # Referência matemática independente — BM_VOL_DIRECIONAL_60K V3.0
@@ -49,8 +49,8 @@ Implementação Python independente das fórmulas candidatas da V3.0 para permit
 
 1. As funções usam apenas biblioteca padrão do Python.
 2. A EWMA ignora \`None\` sem atualizar o estado; a escala é publicada antes de incorporar o retorno da barra corrente.
-3. MAD/RMS recolhem as últimas N observações válidas anteriores. Esta política atravessa sessões apenas com retornos intrassessão válidos.
-4. ER e semivariâncias são calculadas com observações válidas até à barra corrente, limitadas à sessão corrente.
+3. MAD/RMS exigem uma janela contígua exata de N observações anteriores, todas válidas e da mesma sessão. Não saltam lacunas nem atravessam fronteiras.
+4. ER e semivariâncias exigem uma janela contígua exata de N retornos até à barra corrente, sem saltar lacunas e sem atravessar sessões.
 5. A referência pressupõe barras fechadas. Para barra em formação, o resultado é provisório e não está implementado aqui.
 6. MAD pode ser zero em séries discretas/constantes; zero não é convertido artificialmente em valor positivo.
 7. Se faltar qualquer um dos três estimadores do consenso, o consenso é \`None\`.
@@ -66,7 +66,7 @@ python -m unittest -v test_bm_vol_direcional_60k_v3_reference.py
 
 ## Resultado de teste registado
 
-16 testes unitários sintéticos executados localmente; 16 aprovados. Os testes verificam propriedades matemáticas e tratamento de entradas, não a compilação NTSL, paridade com Profit ou rentabilidade.
+21 testes unitários sintéticos definidos. A execução GitHub Actions desta correção está pendente; não declarar aprovação até conclusão do workflow. Os testes verificam propriedades matemáticas e tratamento de entradas, não a compilação NTSL, paridade com Profit ou rentabilidade.
 
 ## Próxima etapa
 
@@ -75,9 +75,9 @@ Obter exportação do Profit contendo pelo menos timestamp, data/sessão, Close 
 ## Integridade
 
 - Código: \`bm_vol_direcional_60k_v3_reference.py\`
-- SHA-256 código: `28a0c66d74cf45d7149563b8837ca30e00367598fb4b8e7e304339713df4cba4`
+- SHA-256 código: `a8e564e861f23dc5de59462be57dd8063a95927323f83f316614ba2ce2e03c36`
 - Testes: \`test_bm_vol_direcional_60k_v3_reference.py\`
-- SHA-256 testes: `bb40c4d3ea45660c58da950ef91f86d9619b697bf52cb1bc8bd3eeca2b0b13af`
+- SHA-256 testes: `82572efc8531dc57bf7815e293ca281f4a32f834d86b97efad7adfc2bbaf6444`
 - SHA-256 deste documento: consultar o campo sha256_documento; o campo foi normalizado como HASH no cálculo.
 - Commit de referência anterior: \`07afef5a50b13e797e777a6ce3bdc5481c7060cf\`
 - Estado: EXPERIMENTAL — NÃO INTEGRADO NO PROFIT.
@@ -92,7 +92,7 @@ EXPERIMENTAL — referência sintética; não é código Profit nem implementaç
 
 ## Evidências
 
-A execução local registou 16 testes sintéticos aprovados. Os hashes do código e dos testes estão no cabeçalho.
+A execução local registou 21 testes sintéticos definidos; execução CI pendente. Os hashes do código e dos testes estão no cabeçalho.
 
 ## Validação
 
