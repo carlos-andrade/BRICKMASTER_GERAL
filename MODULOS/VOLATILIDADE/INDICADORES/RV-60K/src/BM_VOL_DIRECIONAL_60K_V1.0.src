@@ -1,0 +1,44 @@
+// BRICKMASTER RAIZ
+// ID: BM_VOL_DIRECIONAL_60K_001
+// Indicador direcional complementar ao RV-60K.
+// Grafico-alvo: 60K trades. Nao usar em grafico de ticks ou Renko.
+// Mede retorno logaritmico direcional por barra; NAO e volatilidade realizada acumulada.
+// Positivo: Close atual > Close anterior. Negativo: Close atual < Close anterior.
+// Primeira barra de cada data civil: zero, conforme politica RV-60K confirmada.
+// Sem ordens, sem thresholds operacionais e sem integracao com Giroscopio.
+// Manual de referencia: NTSL 4.4.
+
+var
+  retornoLog : Float;
+
+begin
+  retornoLog := 0;
+
+  if (Date <> Date[1]) then
+    retornoLog := 0
+  else
+  begin
+    if (Close > 0) and (Close[1] > 0) then
+      retornoLog := Log(Close / Close[1]) * 100
+    else
+      retornoLog := 0;
+  end;
+
+  // Plot 1: retorno logaritmico direcional em histograma centrado em zero.
+  Plot(retornoLog);
+  SetPlotType(1, 1);
+  SetPlotWidth(1, 3);
+
+  if (retornoLog > 0) then
+    SetPlotColor(1, clGreen)
+  else if (retornoLog < 0) then
+    SetPlotColor(1, clRed)
+  else
+    SetPlotColor(1, clGray);
+
+  // Plot 2: referencia horizontal em zero.
+  Plot2(0);
+  SetPlotType(2, 0);
+  SetPlotColor(2, clGray);
+  SetPlotWidth(2, 1);
+end;
