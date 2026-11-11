@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/carlos-andrade/BRICKMASTER_GERAL/blob/develop/MODULOS/VOLATILIDADE/INDICADORES/IV-WIN/SCHEMAS/ivwin-observation.schema.json",
+  "title": "IV-WIN Canonical Option Observation",
+  "description": "Canonical envelope for observations of any option series supported by an authorized source. Schema validation does not certify quote quality, model suitability, or implied-volatility correctness.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source",
+    "instrument",
+    "timestamps",
+    "data_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "instrument": {
+      "$ref": "#/$defs/instrument"
+    },
+    "timestamps": {
+      "$ref": "#/$defs/timestamps"
+    },
+    "quote": {
+      "$ref": "#/$defs/quote"
+    },
+    "underlying_market": {
+      "$ref": "#/$defs/underlyingMarket"
+    },
+    "calculation": {
+      "$ref": "#/$defs/calculation"
+    },
+    "data_status": {
+      "type": "string",
+      "enum": [
+        "OBSERVED",
+        "DELAYED",
+        "MISSING",
+        "CONFLICTING",
+        "INVALID"
+      ]
+    },
+    "quality": {
+      "$ref": "#/$defs/quality"
+    },
+    "raw_reference": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Immutable reference to the original source payload or archived record."
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "provider", "market"],
+      "properties": {
+        "source_id": { "type": "string", "minLength": 1 },
+        "provider": { "type": "string", "minLength": 1 },
+        "market": { "type": "string", "minLength": 1 },
+        "feed_type": {
+          "type": "string",
+          "enum": ["EXCHANGE", "BROKER", "VENDOR", "PLATFORM", "OTHER"]
+        },
+        "license_reference": { "type": ["string", "null"] },
+        "methodology_reference": { "type": ["string", "null"] }
+      }
+    },
+    "instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instrument_id",
+        "underlying_id",
+        "asset_class",
+        "option_type",
+        "strike",
+        "expiry",
+        "exercise_style",
+        "settlement_type",
+        "multiplier",
+        "currency",
+        "price_unit"
+      ],
+      "properties": {
+        "instrument_id": { "type": "string", "minLength": 1 },
+        "native_symbol": { "type": ["string", "null"] },
+        "underlying_id": { "type": "string", "minLength": 1 },
+        "asset_class": {
+          "type": "string",
+          "enum": ["EQUITY", "INDEX", "ETF", "FUTURE", "FX", "COMMODITY", "OTHER"]
+        },
+        "option_type": { "type": "string", "enum": ["CALL", "PUT"] },
+        "strike": { "type": "number", "exclusiveMinimum": 0 },
+        "expiry": { "type": "string", "format": "date" },
+        "exercise_style": {
+          "type": "string",
+          "enum": ["EUROPEAN", "AMERICAN", "BERMUDAN", "OTHER", "UNKNOWN"]
+        },
+        "settlement_type": {
+          "type": "string",
+          "enum": ["PHYSICAL", "CASH", "OTHER", "UNKNOWN"]
+        },
+        "multiplier": { "type": "number", "exclusiveMinimum": 0 },
+        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "price_unit": { "type": "string", "minLength": 1 },
+        "contract_spec_reference": { "type": ["string", "null"] }
+      }
+    },
+    "timestamps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_timestamp", "receive_timestamp"],
+      "properties": {
+        "event_timestamp": { "type": "string", "format": "date-time" },
+        "receive_timestamp": { "type": "string", "format": "date-time" },
+        "source_timezone": { "type": ["string", "null"] }
+      }
+    },
+    "quote": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bid": { "type": ["number", "null"], "minimum": 0 },
+        "ask": { "type": ["number", "null"], "minimum": 0 },
+        "last": { "type": ["number", "null"], "minimum": 0 },
+        "volume": { "type": ["number", "null"], "minimum": 0 },
+        "open_interest": { "type": ["number", "null"], "minimum": 0 },
+        "quote_condition": {
+          "type": "string",
+          "enum": ["TWO_SIDED", "ONE_SIDED", "TRADE_ONLY", "NO_QUOTE", "UNKNOWN"]
+        }
+      }
+    },
+    "underlyingMarket": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["underlying_price", "underlying_timestamp"],
+      "properties": {
+        "underlying_price": { "type": "number", "exclusiveMinimum": 0 },
+        "underlying_timestamp": { "type": "string", "format": "date-time" },
+        "underlying_source_id": { "type": ["string", "null"] },
+        "forward_price": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "rate": { "type": ["number", "null"] },
+        "dividend_or_carry": { "type": ["number", "null"] }
+      }
+    },
+    "calculation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["method_id", "method_version", "iv_status"],
+      "properties": {
+        "method_id": { "type": "string", "minLength": 1 },
+        "method_version": { "type": "string", "minLength": 1 },
+        "model_family": {
+          "type": "string",
+          "enum": ["BLACK_SCHOLES_MERTON", "BLACK_76", "BINOMIAL", "OTHER", "NOT_SELECTED"]
+        },
+        "iv_value": { "type": ["number", "null"], "minimum": 0 },
+        "iv_unit": {
+          "type": "string",
+          "enum": ["DECIMAL_ANNUALIZED", "PERCENT_ANNUALIZED", "UNKNOWN"]
+        },
+        "solver_status": {
+          "type": "string",
+          "enum": ["CONVERGED", "NO_SOLUTION", "NOT_RUN", "FAILED"]
+        },
+        "iterations": { "type": ["integer", "null"], "minimum": 0 },
+        "input_snapshot_reference": { "type": ["string", "null"] },
+        "iv_status": {
+          "type": "string",
+          "enum": ["CALCULATED", "SOURCE_PROVIDED", "UNAVAILABLE", "REJECTED"]
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quality_state", "reason_codes"],
+      "properties": {
+        "quality_state": {
+          "type": "string",
+          "enum": [
+            "VALIDA",
+            "VALIDA_COM_RESTRICOES",
+            "INVALIDA",
+            "SEM_DADOS",
+            "DESATUALIZADA",
+            "NAO_COMPARAVEL"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "age_ms": { "type": ["integer", "null"], "minimum": 0 },
+        "spread_absolute": { "type": ["number", "null"], "minimum": 0 },
+        "spread_relative": { "type": ["number", "null"], "minimum": 0 },
+        "validation_profile": { "type": ["string", "null"] }
+      }
+    }
+  }
+}
