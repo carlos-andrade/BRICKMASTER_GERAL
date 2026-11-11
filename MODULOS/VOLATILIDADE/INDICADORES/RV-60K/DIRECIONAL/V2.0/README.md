@@ -1,10 +1,19 @@
 ---
+sha256_documento: c230baa11dd6a5ce8d8cbce41d0304d6e87a225094f400e6ca8689fd3fe775d6
+objetivo: Preservar a especificação e o histórico de validação do indicador
+rastreabilidade: Commit de referencia e SHA-256 registados no cabeçalho
+cadeia_autoridade: ESPECIFICACAO -> CODIGO -> TESTES -> EVIDENCIA
+autoridade_documental: BRICKMASTER_GERAL
+origem: Historico tecnico e evidencias do indicador BM_VOL_DIRECIONAL_60K
+data_criacao: 2026-11-11
+status: EXPERIMENTAL
+fase: F2 — DOCUMENTACAO E VALIDACAO
 projeto: "BRICKMASTER RAIZ"
 repositorio: "carlos-andrade/BRICKMASTER_GERAL"
 tipo_documento: "ESPECIFICACAO_INDICADOR_NTSL"
 id_documento: "BM-VOL-DIR-60K-002"
 titulo: "BM_VOL_DIRECIONAL_60K V2.0 — Impulso normalizado EWMA"
-estado: "EXPERIMENTAL — COMPILACAO PROFIT PENDENTE"
+estado: "COMPILACAO E PLOTAGEM CONFIRMADAS; VALIDACAO QUANTITATIVA PENDENTE"
 versao: "2.0.0"
 data_atualizacao: "2026-11-11"
 escopo: "Indicador direcional em histograma para grafico de 60K trades"
@@ -86,9 +95,9 @@ Manual NTSL 4.4:
 - [x] Fonte V2.0 criada em branch isolada.
 - [x] Formula e limites documentados.
 - [x] SHA-256 calculado para o ficheiro fonte.
-- [ ] Compilar no Profit com Manual NTSL 4.4.
-- [ ] Confirmar que a indexacao MediaExp(...)[1] e aceite pelo compilador instalado.
-- [ ] Confirmar histograma positivo/negativo e linha zero.
+- [x] Compilar no Profit com Manual NTSL 4.4 (confirmado pelo utilizador).
+- [x] Confirmar que a indexacao MediaExp(...)[1] e aceite pelo compilador instalado (compilacao confirmada).
+- [x] Confirmar histograma positivo/negativo e linha zero (captura fornecida pelo utilizador).
 - [ ] Testar aquecimento inicial e variancia anterior zero.
 - [ ] Testar transicao de data civil e ausencia de retorno overnight.
 - [ ] Comparar calculos exportados do Profit com referencia independente.
@@ -106,3 +115,27 @@ Nenhuma compilacao, backtest ou validacao de mercado e declarada nesta entrega.
 ## 9. Proxima acao
 
 Importar e compilar no Profit. Se houver erro em MediaExp(...)[1], corrigir com base na sintaxe efetivamente aceite pelo compilador e registar a alteracao e novo SHA-256. Depois validar visualmente no grafico de 60K trades antes de qualquer integracao.
+
+## Contexto Histórico
+
+A V2.0 evolui a V1.0, dividindo o retorno logarítmico atual pelo desvio-padrão EWMA estimado com retornos anteriores.
+
+## Estado
+
+EXPERIMENTAL. Compilação e plotagem visual confirmadas pelo utilizador. Validação quantitativa e correção do tratamento de fronteira de data pendentes.
+
+## Evidências
+
+A captura e a confirmação de compilação estão registadas em VALIDACAO_VISUAL.md. A auditoria matemática independente está em AUDITORIA_MATEMATICA.md.
+
+## Validação
+
+Compilação Profit e histograma centrado em zero: confirmados pelo utilizador. Paridade numérica, seed da MediaExp, aquecimento e fronteira de data: pendentes.
+
+## Resultado
+
+A V2.0 permanece baseline experimental. O código não envia ordens e a regra de coloração externa do utilizador não deve ser alterada.
+
+## Próxima Ação
+
+Preservar V2.0; corrigir a semântica de fronteira em V2.1 isolada e reconciliar com exportação do Profit antes de qualquer promoção.
