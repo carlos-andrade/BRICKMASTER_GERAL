@@ -48,7 +48,7 @@ Implementação Python independente das fórmulas candidatas da V3.0 para permit
 ## Convenções e limitações
 
 1. As funções usam apenas biblioteca padrão do Python.
-2. A EWMA ignora \`None\` sem atualizar o estado; a escala é publicada antes de incorporar o retorno da barra corrente.
+2. A EWMA reinicia estado e seed após mudança de sessão e após retorno ausente/não finito; a escala é publicada antes de incorporar o retorno da barra corrente.
 3. MAD/RMS exigem uma janela contígua exata de N observações anteriores, todas válidas e da mesma sessão. Não saltam lacunas nem atravessam fronteiras.
 4. ER e semivariâncias exigem uma janela contígua exata de N retornos até à barra corrente, sem saltar lacunas e sem atravessar sessões.
 5. A referência pressupõe barras fechadas. Para barra em formação, o resultado é provisório e não está implementado aqui.
