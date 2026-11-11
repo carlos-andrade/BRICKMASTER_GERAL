@@ -21,7 +21,7 @@ tipo: REFERENCIA_MATEMATICA_INDEPENDENTE
 versao: 1.0.0
 estado: EXPERIMENTAL — REFERENCIA SINTETICA
 data: 2026-11-11
-commit_referencia: 6ac1de03b8fd88079ad25f650ec58bf48d9bb2b3
+commit_referencia: e8d9b4164ea7d1eeb794ca03cf355978cc11a29c
 sha256_codigo: a8e564e861f23dc5de59462be57dd8063a95927323f83f316614ba2ce2e03c36
 sha256_testes: caa4f4f44fd4c389d640018c4094ace018f825f33bdec90cded07ea20ee1f7c5
 sha256_documento: a8c1e5e310f5f2612079542c9c22e01691a79412f1f5d93478c8a1546435ad2b
@@ -61,12 +61,12 @@ Implementação Python independente das fórmulas candidatas da V3.0 para permit
 ## Execução
 
 \`\`\`bash
-python -m unittest -v test_bm_vol_direcional_60k_v3_reference.py
+python -m unittest discover -v -s . -p 'test_bm_vol_direcional_60k_v3_reference.py'
 \`\`\`
 
 ## Resultado de teste registado
 
-21 testes unitários sintéticos definidos. A execução GitHub Actions desta correção está pendente; não declarar aprovação até conclusão do workflow. Os testes verificam propriedades matemáticas e tratamento de entradas, não a compilação NTSL, paridade com Profit ou rentabilidade.
+21 testes unitários sintéticos estão definidos. A PR #49 foi integrada em develop, mas os registos consultados não demonstram CI verde; não declarar aprovação de execução. Os testes verificam propriedades matemáticas e tratamento de entradas, não a compilação NTSL, paridade com Profit ou rentabilidade.
 
 ## Próxima etapa
 
@@ -92,7 +92,7 @@ EXPERIMENTAL — referência sintética; não é código Profit nem implementaç
 
 ## Evidências
 
-A execução local registou 21 testes sintéticos definidos; execução CI pendente. Os hashes do código e dos testes estão no cabeçalho.
+A suíte contém 21 testes sintéticos. O merge da PR #49 não substitui a evidência de execução CI PASS. Os hashes do código e dos testes estão no cabeçalho.
 
 ## Validação
 
@@ -105,3 +105,10 @@ A referência é reproduzível com biblioteca padrão do Python e mantém dados 
 ## Próxima Ação
 
 Executar a referência sobre exportação real do gráfico 60K e reconciliar valores com a V2.0 no Profit.
+
+
+## Reconciliação pós-PR #49 — 2026-11-11
+
+A correção de janelas contíguas e reset da EWMA foi integrada em `develop` pelo commit `e8d9b4164ea7d1eeb794ca03cf355978cc11a29c`. O código continua a ser referência Python experimental. A integração não comprova CI verde, paridade com Profit, compilação NTSL V3.0, dados reais de 60K nem rentabilidade.
+
+Commit de referência: `e8d9b4164ea7d1eeb794ca03cf355978cc11a29c`.
