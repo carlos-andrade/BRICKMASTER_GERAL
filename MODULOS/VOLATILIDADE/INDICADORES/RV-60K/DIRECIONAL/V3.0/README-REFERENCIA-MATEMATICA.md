@@ -9,7 +9,7 @@ data: 2026-11-11
 commit_referencia: 07afef5a50b13e797e777a6ce3bdc5481c7060cf
 sha256_codigo: 28a0c66d74cf45d7149563b8837ca30e00367598fb4b8e7e304339713df4cba4
 sha256_testes: bb40c4d3ea45660c58da950ef91f86d9619b697bf52cb1bc8bd3eeca2b0b13af
-sha256_documento: 098d5e7539bbe526a6fdefb56436a8263fb2f15be8944b748c991972e54e3442
+sha256_documento: d3cfdfbb8cf28ee21e3373544758d8bed92e87eac76bfdd0b4f8c75d00c3aa72
 ---
 
 # Referência matemática independente — BM_VOL_DIRECIONAL_60K V3.0
@@ -60,9 +60,9 @@ Obter exportação do Profit contendo pelo menos timestamp, data/sessão, Close 
 ## Integridade
 
 - Código: \`bm_vol_direcional_60k_v3_reference.py\`
-- SHA-256 código: \`28a0c66d74cf45d7149563b8837ca30e00367598fb4b8e7e304339713df4cba4\`
+- SHA-256 código: `28a0c66d74cf45d7149563b8837ca30e00367598fb4b8e7e304339713df4cba4`
 - Testes: \`test_bm_vol_direcional_60k_v3_reference.py\`
-- SHA-256 testes: \`bb40c4d3ea45660c58da950ef91f86d9619b697bf52cb1bc8bd3eeca2b0b13af\`
-- SHA-256 deste documento: consultar o campo sha256_documento no cabeçalho; o campo foi normalizado como HASH no cálculo.
+- SHA-256 testes: `bb40c4d3ea45660c58da950ef91f86d9619b697bf52cb1bc8bd3eeca2b0b13af`
+- SHA-256 deste documento: consultar o campo sha256_documento; o campo foi normalizado como HASH no cálculo.
 - Commit de referência anterior: \`07afef5a50b13e797e777a6ce3bdc5481c7060cf\`
 - Estado: EXPERIMENTAL — NÃO INTEGRADO NO PROFIT.
