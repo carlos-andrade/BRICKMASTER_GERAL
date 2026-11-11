@@ -30,4 +30,4 @@ jobs:
           python-version: "3.12"
       - name: Executar testes unitários V3.0
         working-directory: MODULOS/VOLATILIDADE/INDICADORES/RV-60K/DIRECIONAL/V3.0
-        run: python -m unittest -v test_bm_vol_direcional_60k_v3_reference.py
+        run: python -m unittest discover -v -s . -p 'test_bm_vol_direcional_60k_v3_reference.py'
