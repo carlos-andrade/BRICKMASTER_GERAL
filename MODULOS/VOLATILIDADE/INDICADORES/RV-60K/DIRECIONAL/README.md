@@ -1,4 +1,12 @@
 ---
+sha256_documento: cf87ce3f8a4c71785a8a455c90f27514bb473813d70ae4cbeccdbb803436dfa0
+objetivo: Preservar a especificação e o histórico de validação do indicador
+rastreabilidade: Commit de referencia e SHA-256 registados no cabeçalho
+cadeia_autoridade: ESPECIFICACAO -> CODIGO -> TESTES -> EVIDENCIA
+autoridade_documental: BRICKMASTER_GERAL
+origem: Historico tecnico e evidencias do indicador BM_VOL_DIRECIONAL_60K
+data_criacao: 2026-11-11
+status: EXPERIMENTAL
 projeto: "BRICKMASTER RAIZ"
 repositorio: "carlos-andrade/BRICKMASTER_GERAL"
 tipo_documento: "ESPECIFICACAO_INDICADOR_DIRECIONAL"
@@ -87,3 +95,27 @@ Nenhuma compilacao ou teste de mercado foi declarado como executado nesta entreg
 ## 8. Proxima acao
 
 Compilar no Profit com o Manual NTSL 4.4 e aplicar no grafico de 60K trades. Confirmar que altas ficam acima de zero, baixas abaixo de zero e que a linha zero permanece visivel. Registar captura e resultado antes de promover a maturidade.
+
+## Contexto Histórico
+
+A V1.0 representa o retorno logarítmico direcional por barra em histograma centrado em zero. A V2.0 evolui para impulso direcional normalizado pela escala EWMA anterior. O RV-60K original permanece separado como volatilidade realizada acumulada.
+
+## Estado
+
+V1.0: EXPERIMENTAL; V2.0: referência evolutiva em pasta própria. A compilação V2.0 foi confirmada pelo utilizador; a validação quantitativa candle a candle permanece pendente.
+
+## Evidências
+
+O código-fonte V1.0, V2.0, auditoria matemática e evidência visual estão preservados em seus ficheiros e commits próprios.
+
+## Validação
+
+A V2.0 compilou e foi plotada no Profit conforme confirmação do utilizador e captura registada em V2.0/VALIDACAO_VISUAL.md. A paridade numérica e o tratamento de fronteira de sessão continuam pendentes.
+
+## Resultado
+
+O indicador direcional não substitui RV-60K, não é previsão, não é sinal de entrada e não envia ordens.
+
+## Próxima Ação
+
+Manter a V1.0 preservada; usar V2.0 como baseline experimental e desenvolver V2.1/V3.0 em diretórios isolados, com reconciliação por exportação do Profit.
