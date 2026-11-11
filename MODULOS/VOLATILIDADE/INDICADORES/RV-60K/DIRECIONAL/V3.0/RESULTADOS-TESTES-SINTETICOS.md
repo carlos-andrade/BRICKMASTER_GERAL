@@ -9,7 +9,7 @@ data: 2026-11-11
 commit_referencia: cbc42f4949250f2aea2e588bfe5904b9b2f573c7
 sha256_codigo_referencia: 28a0c66d74cf45d7149563b8837ca30e00367598fb4b8e7e304339713df4cba4
 sha256_testes: bb40c4d3ea45660c58da950ef91f86d9619b697bf52cb1bc8bd3eeca2b0b13af
-sha256_documento: a8b7669ff73f5bf1d9e8149b73d2fa95c8a22b16ce427edbdbac6b4a91c54448
+sha256_documento: 85dc302f0b64f0d5ed3d2d99c7aaa00b622e05e1f198e937ec5f86bfe4a83abc
 ---
 
 # Resultados iniciais — V3.0 (séries sintéticas)
@@ -60,9 +60,9 @@ Reconciliar a referência com exportação real do Profit no gráfico de 60K tra
 ## Integridade
 
 - Referência Python: \`bm_vol_direcional_60k_v3_reference.py\`
-- SHA-256 da referência: \`7a34c5dc96ae77efe68fc760560144ad6fb5d33d1d13beb4de0932455dce27ce\`
+- SHA-256 da referência: `28a0c66d74cf45d7149563b8837ca30e00367598fb4b8e7e304339713df4cba4`
 - Testes: \`test_bm_vol_direcional_60k_v3_reference.py\`
-- SHA-256 dos testes: \`db93ebe880b5ef4f5baf569d75bf2546d3aeb5c44f45dd2fed879da562fd6590\`
-- SHA-256 canónico deste documento: consultar o campo sha256_documento no cabeçalho; o campo foi normalizado como HASH no cálculo.
+- SHA-256 dos testes: `bb40c4d3ea45660c58da950ef91f86d9619b697bf52cb1bc8bd3eeca2b0b13af`
+- SHA-256 canónico deste documento: consultar o campo sha256_documento; o campo foi normalizado como HASH no cálculo.
 - Commit de referência: \`cbc42f4949250f2aea2e588bfe5904b9b2f573c7\`
 - Estado: EXPERIMENTAL — SOMENTE TESTES SINTÉTICOS.
