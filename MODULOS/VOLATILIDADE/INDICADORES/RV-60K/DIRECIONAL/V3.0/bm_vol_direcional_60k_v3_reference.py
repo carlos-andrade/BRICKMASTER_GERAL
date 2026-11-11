@@ -37,28 +37,40 @@ def log_return_pct(close_now: float, close_prev: float,
     return 100.0 * log(close_now / close_prev)
 
 
-def _last_valid(values: Sequence[Optional[float]], end: int,
-                window: int) -> Optional[list[float]]:
-    """Get exactly N valid observations strictly before end."""
+def _trailing_valid(values: Sequence[Optional[float]], end: int,
+                    window: int,
+                    sessions: Optional[Sequence[object]] = None
+                    ) -> Optional[list[float]]:
+    """Return an exact contiguous window; never skip gaps or cross sessions."""
     if window < 1 or end < 0:
         raise ValueError("window must be positive and end non-negative")
-    selected = [v for v in values[:end] if v is not None]
-    if len(selected) < window:
+    start = end - window
+    if start < 0:
         return None
-    return selected[-window:]
+    sample = list(values[start:end])
+    if len(sample) != window or any(
+        v is None or not isfinite(float(v)) for v in sample
+    ):
+        return None
+    if sessions is not None:
+        if len(sessions) < end or len({sessions[i] for i in range(start, end)}) != 1:
+            return None
+    return [float(v) for v in sample]
 
 
 def scale_rms(values: Sequence[Optional[float]], end: int,
-              window: int) -> Optional[float]:
-    sample = _last_valid(values, end, window)
+              window: int,
+              sessions: Optional[Sequence[object]] = None) -> Optional[float]:
+    sample = _trailing_valid(values, end, window, sessions)
     if sample is None:
         return None
     return sqrt(sum(x * x for x in sample) / window)
 
 
 def scale_mad(values: Sequence[Optional[float]], end: int,
-              window: int) -> Optional[float]:
-    sample = _last_valid(values, end, window)
+              window: int,
+              sessions: Optional[Sequence[object]] = None) -> Optional[float]:
+    sample = _trailing_valid(values, end, window, sessions)
     if sample is None:
         return None
     center = median(sample)
@@ -67,30 +79,46 @@ def scale_mad(values: Sequence[Optional[float]], end: int,
 
 
 def ewma_prior_scales(values: Sequence[Optional[float]],
-                      period: int) -> list[Optional[float]]:
-    """For each t, return sqrt(EWMA(r²)) using valid observations before t.
+                      period: int,
+                      sessions: Optional[Sequence[object]] = None
+                      ) -> list[Optional[float]]:
+    """Prior EWMA scale, reset on session changes and missing observations.
 
-    Seed is the arithmetic mean of the first period valid squared returns.
-    Session-boundary/invalid observations (None) do not update the state.
-    This explicit seed is a research convention, not a claim about MediaExp.
+    A missing return breaks the contiguous state: no stale estimate is carried
+    across an invalid bar or session boundary. Seed is the arithmetic mean of
+    the first period contiguous valid squared returns in the active session.
+    This is a research convention, not a claim about Profit MediaExp.
     """
     if period < 2:
         raise ValueError("period must be >= 2")
+    if sessions is not None and len(sessions) != len(values):
+        raise ValueError("sessions and values must have equal length")
     alpha = 2.0 / (period + 1.0)
     state: Optional[float] = None
     seed: list[float] = []
     out: list[Optional[float]] = []
-    for value in values:
-        out.append(sqrt(state) if state is not None and state > 0 else None)
-        if value is None:
+    previous_session: object = object()
+    for i, value in enumerate(values):
+        session = sessions[i] if sessions is not None else None
+        if sessions is not None and i > 0 and session != previous_session:
+            state = None
+            seed = []
+        if value is None or not isfinite(float(value)):
+            state = None
+            seed = []
+            out.append(None)
+            previous_session = session
             continue
+        out.append(sqrt(state) if state is not None and state > 0 else None)
         squared = value * value
         if state is None:
             seed.append(squared)
             if len(seed) == period:
                 state = sum(seed) / period
+                seed = []
         else:
             state = alpha * squared + (1.0 - alpha) * state
+        previous_session = session
     return out
 
 
@@ -100,16 +128,19 @@ def efficiency_ratio(values: Sequence[Optional[float]], end_inclusive: int,
     """ER on the last N valid returns, restricted to the current session."""
     if window < 1 or end_inclusive < 0:
         raise ValueError("window must be positive and end index non-negative")
-    current_session = sessions[end_inclusive] if sessions is not None else None
-    sample = [
-        v for i, v in enumerate(values[:end_inclusive + 1])
-        if v is not None and (
-            sessions is None or sessions[i] == current_session
-        )
-    ]
-    if len(sample) < window:
+    end = end_inclusive + 1
+    start = end - window
+    if start < 0:
         return None
-    sample = sample[-window:]
+    sample_raw = list(values[start:end])
+    if len(sample_raw) != window or any(
+        v is None or not isfinite(float(v)) for v in sample_raw
+    ):
+        return None
+    if sessions is not None:
+        if len(sessions) < end or len({sessions[i] for i in range(start, end)}) != 1:
+            return None
+    sample = [float(v) for v in sample_raw]
     path = sum(abs(x) for x in sample)
     if path == 0.0:
         return 0.0
@@ -119,16 +150,19 @@ def efficiency_ratio(values: Sequence[Optional[float]], end_inclusive: int,
 def semivariances(values: Sequence[Optional[float]], end_inclusive: int,
                   window: int, sessions: Optional[Sequence[object]] = None
                   ) -> tuple[Optional[float], Optional[float]]:
-    current_session = sessions[end_inclusive] if sessions is not None else None
-    sample = [
-        v for i, v in enumerate(values[:end_inclusive + 1])
-        if v is not None and (
-            sessions is None or sessions[i] == current_session
-        )
-    ]
-    if len(sample) < window:
+    end = end_inclusive + 1
+    start = end - window
+    if start < 0:
         return None, None
-    sample = sample[-window:]
+    sample_raw = list(values[start:end])
+    if len(sample_raw) != window or any(
+        v is None or not isfinite(float(v)) for v in sample_raw
+    ):
+        return None, None
+    if sessions is not None:
+        if len(sessions) < end or len({sessions[i] for i in range(start, end)}) != 1:
+            return None, None
+    sample = [float(v) for v in sample_raw]
     downside = sum(min(x, 0.0) ** 2 for x in sample) / window
     upside = sum(max(x, 0.0) ** 2 for x in sample) / window
     return downside, upside
@@ -159,18 +193,18 @@ def build_metrics(closes: Sequence[float], sessions: Sequence[object],
                 close, closes[i - 1], sessions[i] == sessions[i - 1]
             ))
 
-    ewma = ewma_prior_scales(returns, ewma_period)
+    ewma = ewma_prior_scales(returns, ewma_period, sessions)
     output: list[BarMetrics] = []
     for i, ret in enumerate(returns):
-        mad = scale_mad(returns, i, mad_window)
-        rms = scale_rms(returns, i, rms_window)
+        mad = scale_mad(returns, i, mad_window, sessions)
+        rms = scale_rms(returns, i, rms_window, sessions)
         ewma_scale = ewma[i]
         consensus = consensus_scale((mad, ewma_scale, rms))
         z = ret / consensus if ret is not None and consensus else None
         er = efficiency_ratio(returns, i, er_window, sessions) if ret is not None else None
         directional = z * er if z is not None and er is not None else None
-        short = scale_rms(returns, i, short_window)
-        long = scale_rms(returns, i, long_window)
+        short = scale_rms(returns, i, short_window, sessions)
+        long = scale_rms(returns, i, long_window, sessions)
         vol_ratio = short / long if short is not None and long else None
         down, up = semivariances(returns, i, er_window, sessions) if ret is not None else (None, None)
         output.append(BarMetrics(

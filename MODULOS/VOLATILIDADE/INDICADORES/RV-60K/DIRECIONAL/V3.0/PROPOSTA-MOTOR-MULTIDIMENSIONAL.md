@@ -23,7 +23,7 @@ estado: EXPERIMENTAL — DESENHO, NAO IMPLEMENTADO
 grafico_alvo: 60K trades
 data: 2026-11-11
 commit_referencia: 303405022892eb6a8fac77cbe85f410799165c91
-sha256_documento: abf320e1dc88dc3f52862bd7cc6464492d31c4dac89c0f7552e44a93767756bc
+sha256_documento: 4f8616b636927edd95260921fae697b208aa68a9222a6a40bfea170ebe1241f5
 ---
 
 # Proposta V3.0 — Motor multidimensional para BM_VOL_DIRECIONAL_60K
@@ -166,7 +166,11 @@ A V3 só poderá ser considerada VALIDADA se:
 - limitações, resultados negativos e sensibilidade forem registados;
 - o Profit compilar e os valores coincidirem dentro de tolerância numérica previamente definida.
 
-## 9. Estado e integridade
+## 9. Integridade das janelas e sessões
+
+A referência exige janelas retrospectivas contíguas: nenhuma função de escala, ER ou semivariância pode saltar observações ausentes/não finitas para completar N amostras. As janelas também não podem atravessar sessões. A EWMA reinicia seed e estado em cada fronteira de sessão e após retorno ausente/não finito. A primeira barra da sessão não gera retorno overnight.
+
+## 10. Estado e integridade
 
 Estado: EXPERIMENTAL — PROPOSTA DE DESENHO; NÃO IMPLEMENTADA.
 
@@ -190,7 +194,7 @@ A referência Python e os testes sintéticos estão registados nos ficheiros irm
 
 ## Validação
 
-16 testes unitários sintéticos aprovados na referência independente. Paridade com Profit, validação em dados reais e compilação NTSL permanecem pendentes.
+21 testes unitários sintéticos definidos para cobrir lacunas e reinicialização por sessão; execução CI desta correção pendente. Paridade com Profit, validação em dados reais e compilação NTSL permanecem pendentes.
 
 ## Resultado
 
