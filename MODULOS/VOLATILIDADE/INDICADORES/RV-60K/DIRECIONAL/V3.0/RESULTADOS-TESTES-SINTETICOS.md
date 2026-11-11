@@ -21,10 +21,10 @@ tipo: RELATORIO_TESTES_SINTETICOS
 versao: 1.0.0
 estado: EXPERIMENTAL — NAO EVIDENCIA DE MERCADO
 data: 2026-11-11
-commit_referencia: cbc42f4949250f2aea2e588bfe5904b9b2f573c7
-sha256_codigo_referencia: 28a0c66d74cf45d7149563b8837ca30e00367598fb4b8e7e304339713df4cba4
-sha256_testes: bb40c4d3ea45660c58da950ef91f86d9619b697bf52cb1bc8bd3eeca2b0b13af
-sha256_documento: 1982cf5214f83427ce121187bd6fc09667547bc12464d0c2e7f22720615782cb
+commit_referencia: afd31c9776b87272f7c96dea9ac85a84ef78ecdb
+sha256_codigo_referencia: a8e564e861f23dc5de59462be57dd8063a95927323f83f316614ba2ce2e03c36
+sha256_testes: 82572efc8531dc57bf7815e293ca281f4a32f834d86b97efad7adfc2bbaf6444
+sha256_documento: 7df0a9e5a6f72f477428ca2f7bd3862f21ea0d731da9c3e39ee42f5e8b11d98c
 ---
 
 # Resultados iniciais — V3.0 (séries sintéticas)
@@ -64,6 +64,10 @@ Valores calculados em Python com as funções e parâmetros acima; arredondament
 - Não foram escolhidos limites de regime, pesos ou parâmetros ótimos.
 - Nenhum código NTSL V3 foi escrito ou compilado nesta etapa.
 
+## Correção metodológica posterior
+
+A auditoria identificou que a versão anterior filtrava valores ausentes e podia completar janelas com observações não contíguas; a EWMA também carregava estado através de fronteiras. A correção em revisão exige janelas contíguas, mesma sessão e reinicialização após ausências. Os números sintéticos desta tabela não são prova de que a implementação corrigida passou nos testes; dependem da execução CI.
+
 ## Limitações
 
 As sequências são artificiais, pequenas e determinísticas. Não representam distribuição real de negócios, custos, slippage, microestrutura, leilões, gaps, mudanças de contrato ou sazonalidade intradiária. Não permitem concluir que o modelo melhora decisões ou resultados financeiros.
@@ -75,9 +79,9 @@ Reconciliar a referência com exportação real do Profit no gráfico de 60K tra
 ## Integridade
 
 - Referência Python: \`bm_vol_direcional_60k_v3_reference.py\`
-- SHA-256 da referência: `28a0c66d74cf45d7149563b8837ca30e00367598fb4b8e7e304339713df4cba4`
+- SHA-256 da referência: `a8e564e861f23dc5de59462be57dd8063a95927323f83f316614ba2ce2e03c36`
 - Testes: \`test_bm_vol_direcional_60k_v3_reference.py\`
-- SHA-256 dos testes: `bb40c4d3ea45660c58da950ef91f86d9619b697bf52cb1bc8bd3eeca2b0b13af`
+- SHA-256 dos testes: `82572efc8531dc57bf7815e293ca281f4a32f834d86b97efad7adfc2bbaf6444`
 - SHA-256 canónico deste documento: consultar o campo sha256_documento; o campo foi normalizado como HASH no cálculo.
 - Commit de referência: \`cbc42f4949250f2aea2e588bfe5904b9b2f573c7\`
 - Estado: EXPERIMENTAL — SOMENTE TESTES SINTÉTICOS.
@@ -92,7 +96,7 @@ EXPERIMENTAL — resultados exclusivamente sintéticos; não são evidência de 
 
 ## Evidências
 
-Cinco cenários artificiais calculados e 16 testes unitários sintéticos aprovados. Não foram usados dados B3 ou Profit.
+Cinco cenários artificiais previamente calculados. A suíte foi ampliada para 21 testes para cobrir lacunas e fronteiras; execução CI da correção pendente. Não foram usados dados B3 ou Profit.
 
 ## Validação
 
