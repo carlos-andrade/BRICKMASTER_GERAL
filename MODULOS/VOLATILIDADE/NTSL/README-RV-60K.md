@@ -5,9 +5,9 @@ tipo_documento: "INDICADOR_NTSL_EXPERIMENTAL"
 fase: "F3 — Construção isolada"
 id_documento: "BM-VOL-RV-60K-README-001"
 titulo: "RV-60K — Volatilidade Realizada Intradiária"
-estado: "VALIDAÇÃO FUNCIONAL COM EVIDÊNCIAS PROFIT — REVISÃO DO PR PENDENTE"
-versao: "1.0.1"
-data_atualizacao: "2026-10-19"
+estado: "VALIDAÇÃO FUNCIONAL DOCUMENTADA — PR #32 INTEGRADA; EXPERIMENTAL"
+versao: "1.0.2"
+data_atualizacao: "2026-11-11"
 status: "EM REVISAO DOCUMENTAL"
 data_criacao: "2026-10-19"
 origem: "Documentação Profit fornecida pelo utilizador e repositório BRICKMASTER_GERAL"
@@ -24,8 +24,8 @@ dependencias: "Profit/NTSL 4.4; exportações WIN/WDO; scripts de validação do
 | Campo | Valor |
 |---|---|
 | ID | BM-VOL-RV-60K-README-001 |
-| Estado | Validação funcional com evidências Profit; revisão global do PR pendente |
-| Versão | 1.0.0 |
+| Estado | Validação funcional documentada com evidências Profit; PR #32 integrada em develop/main; experimental |
+| Versão | 1.0.2 |
 | SHA-256 (conteúdo canónico) | 4e5d2a42e4de94d1667d9e856d687196d9cc87c132d9c21114d0122fbe2e5b0c |
 | Commit de referência | 4224a4a848a6ae7fe3da8e864c1f0876a66ba04a |
 | Código | [RV_60K_V1.0.src](RV_60K_V1.0.src) |
@@ -89,7 +89,7 @@ O fator 100 expressa o resultado numa escala percentual. Não é previsão, prob
 
 ## Estado de validação
 
-**Validação funcional documentada com evidências do Profit; revisão global do PR pendente.** O utilizador forneceu evidência de compilação e exportações reais de WIN e WDO. A auditoria independente das exportações ficou dentro da tolerância absoluta de 0,01 em todos os registos analisados. A regra de reset por data civil foi confirmada com a documentação Profit fornecida. Isto não equivale a aprovação para produção, backtest estatístico de estratégia ou autorização para execução de ordens.
+**Validação funcional documentada com evidências do Profit; PR #32 integrada.** O utilizador forneceu evidência de compilação e exportações reais de WIN e WDO. A auditoria independente das exportações ficou dentro da tolerância absoluta de 0,01 em todos os registos analisados. A regra de reset por data civil foi confirmada com a documentação Profit fornecida. Isto não equivale a aprovação para produção, backtest estatístico de estratégia ou autorização para execução de ordens.
 
 ## Histórico
 
@@ -120,7 +120,7 @@ O conteúdo técnico e o histórico são preservados. A correção documental n�
 
 ## Próxima Ação
 
-Executar novamente o workflow de validação de cabeçalhos no PR #32. Só após resultado PASS e revisão do diff poderá avançar a integração em develop.
+Preservar a evidência funcional existente. A próxima etapa é manter a reconciliação documental e avaliar gates de promoção sem alterar o código NTSL.
 
 ## Integridade documental
 
@@ -129,3 +129,12 @@ Executar novamente o workflow de validação de cabeçalhos no PR #32. Só após
 - Commit desta atualização documental: a registar após o commit ser criado.
 - Relatório de validação: [RELATORIO_VALIDACAO_FUNCIONAL_RV_60K.md](../VALIDACAO/RELATORIO_VALIDACAO_FUNCIONAL_RV_60K.md)
 - Política de reset: [POLITICA_SESSAO_RESET_RV_60K.md](../VALIDACAO/POLITICA_SESSAO_RESET_RV_60K.md)
+
+
+## Reconciliação de integração — 2026-11-11
+
+- PR #32: encerrada como merged.
+- Commit de integração: `cbcafadbb7bceb50cc6fb52c7f57b03439860964`.
+- Código permanece isolado, sem ordens, automação ou ligação ao Giroscópio.
+- Evidência funcional descrita neste documento não equivale a certificação de produção, backtest ou autorização de execução.
+- Commit de referência desta reconciliação: `e8d9b4164ea7d1eeb794ca03cf355978cc11a29c`.
