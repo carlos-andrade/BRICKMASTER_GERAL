@@ -53,6 +53,11 @@ class TestV3Reference(unittest.TestCase):
     def test_efficiency_choppy_path(self):
         self.assertAlmostEqual(efficiency_ratio([1, -1, 1, -1], 3, 4), 0.0)
 
+    def test_efficiency_does_not_bridge_sessions(self):
+        values = [1.0, 1.0, None, -1.0]
+        sessions = ["D1", "D1", "D2", "D2"]
+        self.assertIsNone(efficiency_ratio(values, 3, 2, sessions))
+
     def test_zero_path_efficiency_is_zero(self):
         self.assertEqual(efficiency_ratio([0, 0], 1, 2), 0.0)
 
