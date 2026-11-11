@@ -1,4 +1,19 @@
 ---
+repositorio: carlos-andrade/BRICKMASTER_GERAL
+tipo_documento: RELATORIO_TESTES_SINTETICOS
+fase: F2 — PESQUISA E REFERENCIA
+id_documento: BM-VOL-DIR-60K-V3-SYNTH-001
+titulo: "Resultados iniciais — V3.0 (séries sintéticas)"
+status: EXPERIMENTAL
+data_criacao: 2026-11-11
+data_atualizacao: 2026-11-11
+origem: Pesquisa quantitativa do indicador BM_VOL_DIRECIONAL_60K V3.0
+autoridade_documental: BRICKMASTER_GERAL
+cadeia_autoridade: ESPECIFICACAO -> REFERENCIA INDEPENDENTE -> TESTES -> EVIDENCIA PROFIT
+rastreabilidade: commit Git e SHA-256 registados no cabeçalho
+escopo: Resultados de cinco cenários artificiais para o motor multidimensional V3.0
+objetivo: Verificar comportamento algébrico e separar volatilidade, direção e eficiência
+dependencias: Python 3; biblioteca padrão; dados Close e sessão para reconciliação posterior
 projeto: BRICKMASTER RAIZ
 modulo: VOLATILIDADE
 id: BM-VOL-DIR-60K-V3-SYNTH-001
@@ -9,7 +24,7 @@ data: 2026-11-11
 commit_referencia: cbc42f4949250f2aea2e588bfe5904b9b2f573c7
 sha256_codigo_referencia: 28a0c66d74cf45d7149563b8837ca30e00367598fb4b8e7e304339713df4cba4
 sha256_testes: bb40c4d3ea45660c58da950ef91f86d9619b697bf52cb1bc8bd3eeca2b0b13af
-sha256_documento: 85dc302f0b64f0d5ed3d2d99c7aaa00b622e05e1f198e937ec5f86bfe4a83abc
+sha256_documento: 1982cf5214f83427ce121187bd6fc09667547bc12464d0c2e7f22720615782cb
 ---
 
 # Resultados iniciais — V3.0 (séries sintéticas)
@@ -66,3 +81,27 @@ Reconciliar a referência com exportação real do Profit no gráfico de 60K tra
 - SHA-256 canónico deste documento: consultar o campo sha256_documento; o campo foi normalizado como HASH no cálculo.
 - Commit de referência: \`cbc42f4949250f2aea2e588bfe5904b9b2f573c7\`
 - Estado: EXPERIMENTAL — SOMENTE TESTES SINTÉTICOS.
+
+## Contexto Histórico
+
+A V3.0 pretende complementar a EWMA com MAD, RMS, eficiência direcional, razão de volatilidade e semivariâncias.
+
+## Estado
+
+EXPERIMENTAL — resultados exclusivamente sintéticos; não são evidência de mercado.
+
+## Evidências
+
+Cinco cenários artificiais calculados e 16 testes unitários sintéticos aprovados. Não foram usados dados B3 ou Profit.
+
+## Validação
+
+Foram avaliadas sequências direcionais, alternadas e com choques positivos/negativos. Os resultados são reproduzíveis com o código de referência.
+
+## Resultado
+
+ER reduz o escore direcional em caminhos alternados; MAD pode degenerar em zero quando retornos se repetem; volatilidade e direção permanecem dimensões distintas.
+
+## Próxima Ação
+
+Obter exportação real de 60K trades e estudar a estabilidade dos estimadores em séries cronológicas antes de fixar parâmetros.
