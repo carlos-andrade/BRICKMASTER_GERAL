@@ -21,10 +21,10 @@ tipo: REFERENCIA_MATEMATICA_INDEPENDENTE
 versao: 1.0.0
 estado: EXPERIMENTAL — REFERENCIA SINTETICA
 data: 2026-11-11
-commit_referencia: afd31c9776b87272f7c96dea9ac85a84ef78ecdb
+commit_referencia: 6ac1de03b8fd88079ad25f650ec58bf48d9bb2b3
 sha256_codigo: a8e564e861f23dc5de59462be57dd8063a95927323f83f316614ba2ce2e03c36
-sha256_testes: 82572efc8531dc57bf7815e293ca281f4a32f834d86b97efad7adfc2bbaf6444
-sha256_documento: 82c2e5d1a9f101c89dfe8f4ac24adffc6765d4a43d98818295b035f4f31ec28e
+sha256_testes: caa4f4f44fd4c389d640018c4094ace018f825f33bdec90cded07ea20ee1f7c5
+sha256_documento: a8c1e5e310f5f2612079542c9c22e01691a79412f1f5d93478c8a1546435ad2b
 ---
 
 # Referência matemática independente — BM_VOL_DIRECIONAL_60K V3.0
