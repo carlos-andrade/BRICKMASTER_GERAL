@@ -7,9 +7,9 @@ versao: 1.0.0
 estado: EXPERIMENTAL — REFERENCIA SINTETICA
 data: 2026-11-11
 commit_referencia: 07afef5a50b13e797e777a6ce3bdc5481c7060cf
-sha256_codigo: 7a34c5dc96ae77efe68fc760560144ad6fb5d33d1d13beb4de0932455dce27ce
-sha256_testes: db93ebe880b5ef4f5baf569d75bf2546d3aeb5c44f45dd2fed879da562fd6590
-sha256_documento: 5b8cb10e5e7d5454a01f56492faa732a43c14ab535191b4e813b7a680bbea29d
+sha256_codigo: 28a0c66d74cf45d7149563b8837ca30e00367598fb4b8e7e304339713df4cba4
+sha256_testes: bb40c4d3ea45660c58da950ef91f86d9619b697bf52cb1bc8bd3eeca2b0b13af
+sha256_documento: 098d5e7539bbe526a6fdefb56436a8263fb2f15be8944b748c991972e54e3442
 ---
 
 # Referência matemática independente — BM_VOL_DIRECIONAL_60K V3.0
@@ -60,9 +60,9 @@ Obter exportação do Profit contendo pelo menos timestamp, data/sessão, Close 
 ## Integridade
 
 - Código: \`bm_vol_direcional_60k_v3_reference.py\`
-- SHA-256 código: \`7a34c5dc96ae77efe68fc760560144ad6fb5d33d1d13beb4de0932455dce27ce\`
+- SHA-256 código: \`28a0c66d74cf45d7149563b8837ca30e00367598fb4b8e7e304339713df4cba4\`
 - Testes: \`test_bm_vol_direcional_60k_v3_reference.py\`
-- SHA-256 testes: \`db93ebe880b5ef4f5baf569d75bf2546d3aeb5c44f45dd2fed879da562fd6590\`
-- SHA-256 deste documento: \`5b8cb10e5e7d5454a01f56492faa732a43c14ab535191b4e813b7a680bbea29d\`
+- SHA-256 testes: \`bb40c4d3ea45660c58da950ef91f86d9619b697bf52cb1bc8bd3eeca2b0b13af\`
+- SHA-256 deste documento: consultar o campo sha256_documento no cabeçalho; o campo foi normalizado como HASH no cálculo.
 - Commit de referência anterior: \`07afef5a50b13e797e777a6ce3bdc5481c7060cf\`
 - Estado: EXPERIMENTAL — NÃO INTEGRADO NO PROFIT.
