@@ -8,7 +8,7 @@ estado: EXPERIMENTAL — DESENHO, NAO IMPLEMENTADO
 grafico_alvo: 60K trades
 data: 2026-11-11
 commit_referencia: 303405022892eb6a8fac77cbe85f410799165c91
-sha256: 219304d8e0759a95836f832eef648b67d521a2e12e3ba960eb99b705f357ea3f
+sha256_canonical_excluding_this_field: 219304d8e0759a95836f832eef648b67d521a2e12e3ba960eb99b705f357ea3f
 ---
 
 # Proposta V3.0 — Motor multidimensional para BM_VOL_DIRECIONAL_60K
@@ -157,6 +157,6 @@ Estado: EXPERIMENTAL — PROPOSTA DE DESENHO; NÃO IMPLEMENTADA.
 
 Código V2.0 preservado; referência de commit: 303405022892eb6a8fac77cbe85f410799165c91.
 
-SHA-256 deste documento (UTF-8): 219304d8e0759a95836f832eef648b67d521a2e12e3ba960eb99b705f357ea3f.
+SHA-256 canónico do conteúdo UTF-8, excluindo o próprio campo de hash do cabeçalho: 219304d8e0759a95836f832eef648b67d521a2e12e3ba960eb99b705f357ea3f.
 
 Nenhum teste de V3 foi executado nesta etapa.
