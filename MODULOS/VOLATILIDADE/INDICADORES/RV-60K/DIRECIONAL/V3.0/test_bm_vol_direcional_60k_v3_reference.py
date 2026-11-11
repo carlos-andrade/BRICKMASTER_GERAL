@@ -62,7 +62,7 @@ class TestV3Reference(unittest.TestCase):
 
     def test_trailing_scale_does_not_cross_session(self):
         values = [1.0, 2.0, 3.0]
-        sessions = ["D1", "D2", "D2"]
+        sessions = ["D1", "D1", "D2"]
         self.assertIsNone(scale_rms(values, 3, 2, sessions))
 
     def test_consensus_requires_all_three_estimators(self):
