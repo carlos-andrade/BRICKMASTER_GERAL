@@ -10,6 +10,7 @@ on:
       - develop
       - main
       - "feature/volatilidade-v3-research"
+      - "fix/volatilidade-v3-janelas-sessao"
     paths:
       - "MODULOS/VOLATILIDADE/INDICADORES/RV-60K/DIRECIONAL/V3.0/**"
       - ".github/workflows/volatilidade-direcional-v3-tests.yml"
