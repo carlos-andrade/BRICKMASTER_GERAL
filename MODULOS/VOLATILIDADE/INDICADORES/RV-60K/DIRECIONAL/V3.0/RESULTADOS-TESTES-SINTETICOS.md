@@ -21,10 +21,10 @@ tipo: RELATORIO_TESTES_SINTETICOS
 versao: 1.0.0
 estado: EXPERIMENTAL — NAO EVIDENCIA DE MERCADO
 data: 2026-11-11
-commit_referencia: afd31c9776b87272f7c96dea9ac85a84ef78ecdb
+commit_referencia: 6ac1de03b8fd88079ad25f650ec58bf48d9bb2b3
 sha256_codigo_referencia: a8e564e861f23dc5de59462be57dd8063a95927323f83f316614ba2ce2e03c36
-sha256_testes: 82572efc8531dc57bf7815e293ca281f4a32f834d86b97efad7adfc2bbaf6444
-sha256_documento: 7df0a9e5a6f72f477428ca2f7bd3862f21ea0d731da9c3e39ee42f5e8b11d98c
+sha256_testes: caa4f4f44fd4c389d640018c4094ace018f825f33bdec90cded07ea20ee1f7c5
+sha256_documento: a0f4af843578feaa8a08534e8e3809eb05050082cca9a3e500ef109bce2b5ddc
 ---
 
 # Resultados iniciais — V3.0 (séries sintéticas)
