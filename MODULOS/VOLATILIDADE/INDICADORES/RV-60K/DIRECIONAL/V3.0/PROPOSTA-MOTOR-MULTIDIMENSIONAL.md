@@ -1,4 +1,19 @@
 ---
+repositorio: carlos-andrade/BRICKMASTER_GERAL
+tipo_documento: PROPOSTA_TECNICA
+fase: F2 — PESQUISA E REFERENCIA
+id_documento: BM-VOL-DIR-60K-V3-DESIGN-001
+titulo: "Proposta V3.0 — Motor multidimensional"
+status: EXPERIMENTAL
+data_criacao: 2026-11-11
+data_atualizacao: 2026-11-11
+origem: Pesquisa quantitativa do indicador BM_VOL_DIRECIONAL_60K V3.0
+autoridade_documental: BRICKMASTER_GERAL
+cadeia_autoridade: ESPECIFICACAO -> REFERENCIA INDEPENDENTE -> TESTES -> EVIDENCIA PROFIT
+rastreabilidade: commit Git e SHA-256 registados no cabeçalho
+escopo: Desenho multidimensional do indicador direcional em gráfico de 60K trades
+objetivo: Separar impulso, escala de volatilidade, eficiência direcional, expansão/compressão e assimetria
+dependencias: Python 3; biblioteca padrão; dados Close e sessão para reconciliação posterior
 projeto: BRICKMASTER RAIZ
 modulo: VOLATILIDADE
 id: BM-VOL-DIR-60K-V3-DESIGN-001
@@ -160,3 +175,27 @@ Código V2.0 preservado; referência de commit: 303405022892eb6a8fac77cbe85f4107
 SHA-256 canónico do conteúdo UTF-8, excluindo o próprio campo de hash do cabeçalho: 219304d8e0759a95836f832eef648b67d521a2e12e3ba960eb99b705f357ea3f.
 
 Nenhum teste de V3 foi executado nesta etapa.
+
+## Contexto Histórico
+
+A V2.0 calcula retorno logarítmico direcional normalizado pela EWMA anterior. A V3.0 investiga estimadores adicionais sem alterar a fonte V2.0.
+
+## Estado
+
+EXPERIMENTAL — proposta de desenho; não implementada em NTSL e não compilada no Profit.
+
+## Evidências
+
+A referência Python e os testes sintéticos estão registados nos ficheiros irmãos desta pasta. Não existem dados reais de 60K nesta etapa.
+
+## Validação
+
+16 testes unitários sintéticos aprovados na referência independente. Paridade com Profit, validação em dados reais e compilação NTSL permanecem pendentes.
+
+## Resultado
+
+A arquitetura candidata separa magnitude, direção, eficiência, expansão e assimetria. Nenhum componente foi promovido a sinal operacional.
+
+## Próxima Ação
+
+Reconciliar a referência com exportação real do Profit contendo timestamp, sessão, Close e saída V2.0 antes de codificar a V3.0 NTSL.
