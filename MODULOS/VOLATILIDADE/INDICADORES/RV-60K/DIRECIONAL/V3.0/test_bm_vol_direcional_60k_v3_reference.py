@@ -57,6 +57,9 @@ class TestV3Reference(unittest.TestCase):
         self.assertAlmostEqual(scale_rms([1.0, 2.0, 3.0], 3, 2),
                                math.sqrt((4.0 + 9.0) / 2.0))
 
+    def test_trailing_scale_rejects_non_finite_values(self):
+        self.assertIsNone(scale_rms([1.0, float("nan"), 3.0], 3, 2))
+
     def test_trailing_scale_does_not_cross_session(self):
         values = [1.0, 2.0, 3.0]
         sessions = ["D1", "D2", "D2"]
