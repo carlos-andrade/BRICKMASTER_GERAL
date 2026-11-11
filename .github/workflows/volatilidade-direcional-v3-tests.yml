@@ -1,0 +1,32 @@
+name: Volatilidade Direcional V3 — testes de referência
+
+on:
+  pull_request:
+    paths:
+      - "MODULOS/VOLATILIDADE/INDICADORES/RV-60K/DIRECIONAL/V3.0/**"
+      - ".github/workflows/volatilidade-direcional-v3-tests.yml"
+  push:
+    branches:
+      - develop
+      - main
+      - "feature/volatilidade-v3-research"
+    paths:
+      - "MODULOS/VOLATILIDADE/INDICADORES/RV-60K/DIRECIONAL/V3.0/**"
+      - ".github/workflows/volatilidade-direcional-v3-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  testes-python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Executar testes unitários V3.0
+        working-directory: MODULOS/VOLATILIDADE/INDICADORES/RV-60K/DIRECIONAL/V3.0
+        run: python -m unittest -v test_bm_vol_direcional_60k_v3_reference.py

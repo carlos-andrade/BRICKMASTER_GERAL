@@ -1,4 +1,16 @@
 ---
+sha256_documento: 81f1b10a9761a7098cbc1317cbdedde5c7267651715d1900e4442dbd839b8958
+dependencias: NTSL 4.4; Profit; gráfico 60K trades; exportação de dados para reconciliação
+objetivo: Preservar a especificação e o histórico de validação do indicador
+escopo: Indicador direcional BM_VOL_DIRECIONAL_60K em gráfico de 60K trades
+rastreabilidade: Commit de referencia e SHA-256 registados no cabeçalho
+cadeia_autoridade: ESPECIFICACAO -> CODIGO -> TESTES -> EVIDENCIA
+autoridade_documental: BRICKMASTER_GERAL
+origem: Historico tecnico e evidencias do indicador BM_VOL_DIRECIONAL_60K
+data_atualizacao: 2026-11-11
+data_criacao: 2026-11-11
+status: EXPERIMENTAL
+fase: F2 — DOCUMENTACAO E VALIDACAO
 projeto: "BRICKMASTER RAIZ"
 repositorio: "carlos-andrade/BRICKMASTER_GERAL"
 tipo_documento: "AUDITORIA_MATEMATICA_INDICADOR"
@@ -114,3 +126,27 @@ A documentacao da secao MediaExp nao especifica a seed no trecho consultado. Ess
 - PR: #46
 - Resultado: formula basica aprovada em testes sinteticos; tratamento de fronteira de data reprovado; paridade Profit pendente.
 - Estado: V2.0 permanece EXPERIMENTAL. Nao promover a producao.
+
+## Contexto Histórico
+
+Auditoria independente da fórmula NTSL V2.0, preservando o código e a regra de coloração. A fórmula normaliza o retorno logarítmico atual pela variância EWMA defasada.
+
+## Estado
+
+Auditoria formularia sintética concluída. A fronteira de data e entradas inválidas contaminam a EWMA com zero artificial. Paridade quantitativa com Profit permanece pendente.
+
+## Evidências
+
+O relatório regista oito testes sintéticos executados e os respectivos resultados, incluindo a redução artificial da variância na fronteira de data.
+
+## Validação
+
+Os testes são independentes e sintéticos; não certificam paridade candle a candle, seed proprietária da MediaExp, comportamento empírico 60K ou rentabilidade.
+
+## Resultado
+
+A fórmula direcional básica está coerente, mas o tratamento da fronteira de data e dados inválidos foi reprovado para a semântica de exclusão da observação. A V2.0 deve permanecer experimental e preservada.
+
+## Próxima Ação
+
+Desenvolver V2.1 isolada para preservar a última variância válida em fronteiras e dados inválidos; obter exportação Profit para reconciliar a seed e a série candle a candle.
