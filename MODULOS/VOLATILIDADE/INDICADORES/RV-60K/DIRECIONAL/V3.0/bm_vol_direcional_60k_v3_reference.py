@@ -48,7 +48,9 @@ def _trailing_valid(values: Sequence[Optional[float]], end: int,
     if start < 0:
         return None
     sample = list(values[start:end])
-    if len(sample) != window or any(v is None for v in sample):
+    if len(sample) != window or any(
+        v is None or not isfinite(float(v)) for v in sample
+    ):
         return None
     if sessions is not None:
         if len(sessions) < end or len({sessions[i] for i in range(start, end)}) != 1:
@@ -101,7 +103,7 @@ def ewma_prior_scales(values: Sequence[Optional[float]],
         if sessions is not None and i > 0 and session != previous_session:
             state = None
             seed = []
-        if value is None:
+        if value is None or not isfinite(float(value)):
             state = None
             seed = []
             out.append(None)
@@ -131,7 +133,9 @@ def efficiency_ratio(values: Sequence[Optional[float]], end_inclusive: int,
     if start < 0:
         return None
     sample_raw = list(values[start:end])
-    if len(sample_raw) != window or any(v is None for v in sample_raw):
+    if len(sample_raw) != window or any(
+        v is None or not isfinite(float(v)) for v in sample_raw
+    ):
         return None
     if sessions is not None:
         if len(sessions) < end or len({sessions[i] for i in range(start, end)}) != 1:
@@ -151,7 +155,9 @@ def semivariances(values: Sequence[Optional[float]], end_inclusive: int,
     if start < 0:
         return None, None
     sample_raw = list(values[start:end])
-    if len(sample_raw) != window or any(v is None for v in sample_raw):
+    if len(sample_raw) != window or any(
+        v is None or not isfinite(float(v)) for v in sample_raw
+    ):
         return None, None
     if sessions is not None:
         if len(sessions) < end or len({sessions[i] for i in range(start, end)}) != 1:
