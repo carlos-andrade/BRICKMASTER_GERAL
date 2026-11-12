@@ -26,6 +26,22 @@ jobs:
       - name: Executar testes sintéticos V3.1
         shell: bash
         run: |
-          set -euo pipefail
+          set -uo pipefail
           TEST_DIR="MODULOS/VOLATILIDADE/INDICADORES/RV-60K/DIRECIONAL/V3.1"
-          python -m unittest discover -v -s "$TEST_DIR" -p 'test_*.py'
+          set +e
+          python -m unittest discover -v -s "$TEST_DIR" -p 'test_*.py' 2>&1 | tee v31-unittest.log
+          status=${PIPESTATUS[0]}
+          echo "Resultado unittest: $status" | tee -a v31-unittest.log
+          echo "### Testes V3.1" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          cat v31-unittest.log >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - name: Publicar log dos testes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v31-unittest-diagnostics
+          path: v31-unittest.log
+          if-no-files-found: warn
+          retention-days: 14
