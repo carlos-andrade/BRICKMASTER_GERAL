@@ -6,15 +6,15 @@
 | **Projeto** | BRICKMASTER RAIZ |
 | **Repositório** | [carlos-andrade/BRICKMASTER_GERAL](https://github.com/carlos-andrade/BRICKMASTER_GERAL) |
 | **Tipo documental** | README_MODULO |
-| **Fase** | F1 — Levantamento e adoção documental |
-| **Estado** | EM_REVISAO |
-| **Versão** | 1.5.0 |
+| **Fase** | F2 — Requisitos e desenho, com componentes isolados em F3 |
+| **Estado** | EM_REVISAO — estado global; RV-60K V1.0 integrado em main; V3.0 experimental integrada em develop |
+| **Versão** | 1.6.0 |
 | **SHA-256 (conteúdo canónico)** | bd27025b47f9628a84d275fc5417472a890d639109dd713baceccbc168ecaef5|
 | **Commit de referência (retirada da pasta VIX)** | [d1f91fdcae5d92ac56449b570022011ae7857e6b](https://github.com/carlos-andrade/BRICKMASTER_GERAL/commit/d1f91fdcae5d92ac56449b570022011ae7857e6b) |
 | **Commit de referência (organização por indicador — checkpoint da branch)** | [8f69fba6e8abf8fb5db748755705552d92f5d0b9](https://github.com/carlos-andrade/BRICKMASTER_GERAL/commit/8f69fba6e8abf8fb5db748755705552d92f5d0b9) |
 | **Commit de referência (versão anterior)** | [70f09f95cfbfdc2df8a0dfffaa6a4b157e367b86](https://github.com/carlos-andrade/BRICKMASTER_GERAL/commit/70f09f95cfbfdc2df8a0dfffaa6a4b157e367b86) |
 | **Data de criação** | 2026-10-18 |
-| **Data de atualização** | 2026-10-19 |
+| **Data de atualização** | 2026-11-11 |
 | **Responsável** | Responsável técnico do BRICKMASTER RAIZ |
 | **Aprovador** | Pendente de aprovação formal |
 | **Origem** | Evolução do README preexistente; adoção documental baseada no repositório GOVERNANCA |
@@ -129,9 +129,9 @@ O progresso percentual só será publicado quando houver scorecard com critério
 | Fase | Objetivo e entregáveis | Critério de saída | Estado |
 |---|---|---|---|
 | F0 — Estrutura inicial | Criar pasta e README inicial | Artefactos existentes e recuperáveis no GitHub | CONCLUIDA — evidência no histórico Git |
-| F1 — Adoção documental e levantamento | Cabeçalho padronizado, regras aplicáveis documentadas e decisão sobre a pasta VIX separada | Pasta removida em main pelo PR #33; referências canónicas atualizadas; SHA-256 a recalcular por ferramenta independente | EM_REVISAO |
-| F2 — Requisitos e desenho | Definir métricas, fórmulas, janelas, unidades, fontes, regimes, atualidade e falhas | Especificação revisada, contratos e critérios mensuráveis | PLANEADA |
-| F3 — Construção isolada | Implementar somente após fechar os requisitos | Código isolado, revisão e análise estática apropriada | PLANEADA |
+| F1 — Adoção documental e levantamento | Cabeçalho padronizado, regras aplicáveis documentadas e decisão sobre a pasta VIX separada | PR #33 integrado; inventário documental preservado. Reconciliação final continua aberta | CONCLUIDA_COM_RESSALVAS |
+| F2 — Requisitos e desenho | Definir métricas, fórmulas, janelas, unidades, fontes, regimes, atualidade e falhas | Contratos globais e dependências revistos; RV-60K possui implementação isolada, sem encerrar F2 global | EM_EXECUCAO_PARCIAL |
+| F3 — Construção isolada | Implementar somente após fechar os requisitos | RV-60K V1.0 NTSL integrada; referência V3.0 Python integrada em develop, ainda experimental | EM_EXECUCAO_PARCIAL |
 | F4 — Testes e evidências | Testes sintéticos, fronteira, dados inválidos, replay/backtest, reconciliação e limitações | Logs/relatórios reproduzíveis e critérios satisfeitos | PLANEADA |
 | F5 — Revisão e integração | Rever compatibilidade e integração com o Giroscópio e Risco | Aprovação explícita, contratos conciliados e rollback definido | BLOQUEADA por F2–F4 |
 | F6 — Prontidão/produção | Avaliar observabilidade, suporte, recuperação e autorização | Gate de prontidão e lançamento aprovados com evidência | BLOQUEADA por gates anteriores |
@@ -201,3 +201,16 @@ Próxima fase: concluir F2 — requisitos e desenho, com fórmulas, janelas, uni
 | 1.2.0 | 2026-10-18 | Ligação à Carta/Contrato VOLATILIDADE B3 e ao prompt especializado | Responsável técnico do projeto | Histórico Git |
 | 1.3.0 | 2026-10-18 | Ligação ao Layout Único e atualização do índice documental do módulo | Responsável técnico do projeto | Histórico Git |
 | 1.5.0 | 2026-10-19 | Catálogo de indicadores individualizados, pastas RV-60K/IV-WIN e candidatos metodológicos; preservação dos caminhos de origem durante a transição | Responsável técnico do projeto | PR #37 — draft |
+
+## Reconciliação de estado — 2026-11-11
+
+Este registo complementa o histórico anterior e prevalece sobre estados de PR que tenham ficado desatualizados:
+
+- PR #32 (RV-60K NTSL): merged; commit de integração `cbcafadbb7bceb50cc6fb52c7f57b03439860964`.
+- PR #49 (correções da referência direcional V3.0): merged em `develop`; commit de integração `e8d9b4164ea7d1eeb794ca03cf355978cc11a29c`. A integração não certifica execução CI nem validação com dados reais.
+- RV-60K V1.0: implementação NTSL e evidência funcional documentada. Não promover automaticamente a produção.
+- V3.0: referência matemática Python experimental; 21 testes definidos, mas aprovação CI deve ser demonstrada separadamente. Não há paridade Profit/NTSL nem backtest comprovados.
+- F2 global permanece parcialmente aberta; a existência de um indicador implementado não encerra requisitos, contratos e dependências do módulo inteiro.
+- IV-WIN e VIX permanecem investigação; não declarar implementação ou validação.
+
+Commit de referência da revisão: `e8d9b4164ea7d1eeb794ca03cf355978cc11a29c`.
