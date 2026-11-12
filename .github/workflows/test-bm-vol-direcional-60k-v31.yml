@@ -1,0 +1,31 @@
+name: BM Vol Direcional 60K V3.1 — testes isolados
+
+on:
+  push:
+    branches:
+      - feature/volatilidade-v31-validacao-adversarial
+  pull_request:
+    paths:
+      - "MODULOS/VOLATILIDADE/INDICADORES/RV-60K/DIRECIONAL/V3.1/**"
+      - ".github/workflows/test-bm-vol-direcional-60k-v31.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  testes-python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Executar testes sintéticos V3.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          TEST_DIR="MODULOS/VOLATILIDADE/INDICADORES/RV-60K/DIRECIONAL/V3.1"
+          python -m unittest discover -v -s "$TEST_DIR" -p 'test_*.py'
