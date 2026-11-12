@@ -16,7 +16,7 @@ rastreabilidade: "Base develop/e8d9b4164ea7d1eeb794ca03cf355978cc11a29c; branch 
 escopo: "Desenho isolado para gráfico de 60K trades"
 objetivo: "Separar dispersão, energia, direção e persistência sem gerar sinais ou ordens"
 dependencias: "Close; identificador de sessão; barras fechadas"
-sha256_canonico: "aecdf6513fc958ea5674f43ecab4250bb6c409d0e9501d4e6ac18eacf90d6539"
+sha256_canonico: "96619334c829c26b228f21ea27437719d453483be4028b2ab4e6f54cb7341edf"
 commit_referencia: "e8d9b4164ea7d1eeb794ca03cf355978cc11a29c"
 ---
 
