@@ -12,12 +12,12 @@ data_atualizacao: "2026-11-12"
 origem: "Evolução conceitual da referência independente V3.0"
 autoridade_documental: "BRICKMASTER_GERAL"
 cadeia_autoridade: "ESPECIFICACAO -> REFERENCIA PYTHON -> TESTES -> DADOS REAIS -> RECONCILIACAO PROFIT"
-rastreabilidade: "Base develop/e8d9b4164ea7d1eeb794ca03cf355978cc11a29c; branch feature/volatilidade-bm-vol-direcional-60k-v3-1"
+rastreabilidade: "Base develop/aa55c559e004fbed2881f583753ae18ea8d3e901; branch feature/volatilidade-v31-rms-explicito"
 escopo: "Desenho isolado para gráfico de 60K trades"
 objetivo: "Separar dispersão, energia, direção e persistência sem gerar sinais ou ordens"
 dependencias: "Close; identificador de sessão; barras fechadas"
-sha256_canonico: "96619334c829c26b228f21ea27437719d453483be4028b2ab4e6f54cb7341edf"
-commit_referencia: "e8d9b4164ea7d1eeb794ca03cf355978cc11a29c"
+sha256_canonico: "2f736e2f5d520a3bd2f783879c2ddb808ba36bda6352b0abc2d728e2ce5cbce9"
+commit_referencia: "aa55c559e004fbed2881f583753ae18ea8d3e901"
 ---
 
 # BM_VOL_DIRECIONAL_60K V3.1 — especificação matemática
@@ -93,7 +93,7 @@ Referência V3.0 consultada em develop/e8d9b4164ea7d1eeb794ca03cf355978cc11a29c.
 
 ## Validação
 
-A referência Python e a suíte sintética foram executadas localmente: 12 testes anteriores aprovados; a alteração de exposição RMS exige nova execução e um teste adicional. CI GitHub continua sem runner/etapas nas execuções examinadas. SHA-256 calculado em UTF-8/LF substituindo o valor do próprio campo por 64 zeros.
+A suíte sintética ampliada foi executada localmente: 13 testes aprovados. Esta execução não equivale a CI GitHub nem a validação com histórico real de 60K. No SHA examinado, não há workflow runs nem status checks reportados para a PR. SHA-256 canónico calculado em UTF-8/LF substituindo o valor do próprio campo por 64 zeros.
 
 ## Resultado
 
