@@ -31,8 +31,8 @@ class V31Tests(unittest.TestCase):
                          short_window=2, long_window=4)
         self.assertGreater(out[-1].drift, 0)
         self.assertAlmostEqual(out[-1].efficiency_ratio, 1.0)
-        # Constant step returns have zero MAD; normalized pressure is undefined.
-        self.assertIsNone(out[-1].directional_pressure)
+        self.assertIsNotNone(out[-1].directional_pressure)
+        self.assertGreater(out[-1].directional_pressure, 0)
 
     def test_alternating_path_has_low_efficiency(self):
         closes = [100.0]
