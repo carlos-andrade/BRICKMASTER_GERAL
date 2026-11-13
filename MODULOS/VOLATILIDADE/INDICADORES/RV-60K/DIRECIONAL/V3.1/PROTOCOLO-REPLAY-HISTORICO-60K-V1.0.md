@@ -10,7 +10,7 @@ data_criacao: "2026-11-13"
 data_atualizacao: "2026-11-13"
 rastreabilidade: "Base develop/aa55c559e004fbed2881f583753ae18ea8d3e901; branch feature/volatilidade-v31-replay-60k-protocolo"
 commit_referencia: "aa55c559e004fbed2881f583753ae18ea8d3e901"
-sha256_canonico: "f9f4b5e970e4a87c42bc2587a2578de8f41b713f4493722aedf3caf02bc605ee"
+sha256_canonico: "7d464ba6a605beda29586154022a4f6fd55b23cbb5d8816678195b97e1c6507f"
 ---
 
 # Protocolo de replay histórico — BM_VOL_DIRECIONAL_60K V3.1
