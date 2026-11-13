@@ -29,6 +29,7 @@ var
   Desvios : array[1..20] of Float;
   i, j : Integer;
   QtdRetornos : Integer;
+  QtdAntes : Integer;
   IndiceMediana : Integer;
   Troca : Float;
   Soma : Float;
@@ -76,13 +77,15 @@ begin
         Retornos[i] := 0;
     end;
 
+    QtdAntes := QtdRetornos;
+
     RetornoAtual := 0;
     if (not SessaoNova) and (Close > 0) and (Close[1] > 0) then
       RetornoAtual := 100 * Log(Close / Close[1]);
 
     { MAD: janela de retornos anteriores, sem incluir a barra corrente. }
     MADValor := 0;
-    if QtdRetornos >= JanelaMAD then
+    if QtdAntes >= JanelaMAD then
     begin
       for i := 1 to JanelaMAD do
         Ordenados[i] := Retornos[i];
@@ -132,7 +135,7 @@ begin
     { RMS curto e longo: calculados sobre retornos anteriores. }
     RMSCurto := 0;
     RMSLongo := 0;
-    if QtdRetornos >= JanelaRMSCurto then
+    if QtdAntes >= JanelaRMSCurto then
     begin
       SomaQuadrados := 0;
       for i := 1 to JanelaRMSCurto do
@@ -140,7 +143,7 @@ begin
       RMSCurto := Sqrt(SomaQuadrados / JanelaRMSCurto);
     end;
 
-    if QtdRetornos >= JanelaRMSLongo then
+    if QtdAntes >= JanelaRMSLongo then
     begin
       SomaQuadrados := 0;
       for i := 1 to JanelaRMSLongo do
@@ -203,7 +206,7 @@ begin
     end
     else if Modo = 2 then
     begin
-      if QtdRetornos >= JanelaMAD then
+      if QtdAntes >= JanelaMAD then
       begin
         ValorPlot := MADValor;
         Disponivel := True;
@@ -211,7 +214,7 @@ begin
     end
     else if Modo = 3 then
     begin
-      if QtdRetornos >= JanelaRMSCurto then
+      if QtdAntes >= JanelaRMSCurto then
       begin
         ValorPlot := RMSCurto;
         Disponivel := True;
@@ -219,7 +222,7 @@ begin
     end
     else if Modo = 4 then
     begin
-      if QtdRetornos >= JanelaRMSLongo then
+      if QtdAntes >= JanelaRMSLongo then
       begin
         ValorPlot := RMSLongo;
         Disponivel := True;
@@ -251,7 +254,7 @@ begin
     end
     else if Modo = 8 then
     begin
-      if (QtdRetornos >= JanelaRMSLongo) and (RMSLongo > 0) then
+      if (QtdAntes >= JanelaRMSLongo) and (RMSLongo > 0) then
       begin
         ValorPlot := VRValor;
         Disponivel := True;
@@ -265,5 +268,5 @@ begin
   end;
 end;
 
-{ SHA256_CANONICO: 4ab931a25d42111dd4d088ff684407fd4965d7c67c1750b325739e4fb8c18d29
+{ SHA256_CANONICO: 85d147a7888dd831c8f4c86f7313438b5961497c04b26b54c83a349b0ad6f627
   COMMIT_REFERENCIA: aa55c559e004fbed2881f583753ae18ea8d3e901 }
