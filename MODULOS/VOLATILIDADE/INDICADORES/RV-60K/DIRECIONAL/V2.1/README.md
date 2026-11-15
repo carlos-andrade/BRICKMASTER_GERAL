@@ -10,8 +10,8 @@ estado: "IMPLEMENTACAO NTSL CRIADA; COMPILACAO PROFIT PENDENTE"
 data_criacao: "2026-11-15"
 objetivo: "Adicionar EMA(25) ao impulso direcional, com reinicio por data civil"
 dependencias: "NTSL 4.4; grafico de 60K trades; Close; Date; CurrentBar"
-commit_referencia: "0f41731ff00491af0be9f9f048662853148208dd"
-sha256_documento: "263f7189d9fcf53a60e4b955ad262711c9a021818fcd997321f1f2b9d8c72f55"
+commit_referencia: "aa55c559e004fbed2881f583753ae18ea8d3e901"
+sha256_documento: "2a64b231e5d0ce1b19730f7741c9a08b51590ba36206ec1c92bc0324f239c64c"
 sha256_codigo_ntsl: "fd28a10e130b6b3dd68dfd83d51bd9d92eb4fa0f5e79864bdbe4a8a17459d477"
 sha256_testes_sinteticos: "bc60d9012adc50f0d92d5456ebca7aeb14638cc69dd22230f19ea1e6529943b7"
 ---
@@ -87,7 +87,7 @@ python -m unittest -v test_bm_vol_direcional_60k_ema25_daily_reset.py
 ## 6. Governança
 
 - Branch: `feature/bm-vol-direcional-60k-v2-1-ema25-daily-reset`
-- Commit de referência/base: `0f41731ff00491af0be9f9f048662853148208dd`
+- Commit de referência/base: `aa55c559e004fbed2881f583753ae18ea8d3e901`
 - Fonte NTSL SHA-256: `fd28a10e130b6b3dd68dfd83d51bd9d92eb4fa0f5e79864bdbe4a8a17459d477`
 - Testes sintéticos SHA-256: `bc60d9012adc50f0d92d5456ebca7aeb14638cc69dd22230f19ea1e6529943b7`
 - Estado: **EXPERIMENTAL — NÃO PROMOVER PARA PRODUÇÃO**.
