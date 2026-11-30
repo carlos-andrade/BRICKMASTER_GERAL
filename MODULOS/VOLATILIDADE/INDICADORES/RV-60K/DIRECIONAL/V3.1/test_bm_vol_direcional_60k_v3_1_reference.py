@@ -70,7 +70,7 @@ class V31Tests(unittest.TestCase):
         b = calculate([100, 101, 102, 103, 104, 1000], ["A"] * 6,
                       mad_window=2, drift_window=2, er_window=2,
                       ewma_period=2, short_window=1, long_window=2)
-        self.assertEqual(a[4].energy_rms, b[4].energy_rms)
+        self.assertEqual(a[4].energy_rms_long, b[4].energy_rms_long)
         self.assertEqual(a[4].dispersion_mad, b[4].dispersion_mad)
 
     def test_invalid_windows_rejected(self):
@@ -80,6 +80,15 @@ class V31Tests(unittest.TestCase):
             calculate([100, 101], ["A", "A"], ewma_period=1)
         with self.assertRaises(ValueError):
             calculate([100, 101], ["A", "A"], mad_window=0)
+
+    def test_short_and_long_rms_are_exposed_separately(self):
+        out = calculate([100, 101, 103, 102, 105, 107, 106, 110],
+                        ["A"] * 8, mad_window=3, drift_window=3,
+                        er_window=3, ewma_period=3, short_window=2,
+                        long_window=4)
+        self.assertIsNotNone(out[-1].energy_rms_short)
+        self.assertIsNotNone(out[-1].energy_rms_long)
+        self.assertNotEqual(out[-1].energy_rms_short, out[-1].energy_rms_long)
 
     def test_zero_energy_denominator_makes_ratio_unavailable(self):
         out = calculate([100] * 10, ["A"] * 10, mad_window=2,
@@ -99,7 +108,7 @@ class V31Tests(unittest.TestCase):
         b = calculate(with_outlier, ["A"] * len(with_outlier), mad_window=4,
                       drift_window=4, er_window=4, ewma_period=3,
                       short_window=2, long_window=4)
-        self.assertEqual(a[-2].energy_rms, b[-2].energy_rms)
+        self.assertEqual(a[-2].energy_rms_long, b[-2].energy_rms_long)
         self.assertNotEqual(a[-1].return_pct, b[-1].return_pct)
 
     def test_output_metrics_are_finite_or_unavailable(self):

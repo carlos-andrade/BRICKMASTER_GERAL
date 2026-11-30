@@ -13,7 +13,8 @@ from typing import Optional, Sequence
 class Metrics:
     return_pct: Optional[float]
     dispersion_mad: Optional[float]
-    energy_rms: Optional[float]
+    energy_rms_short: Optional[float]
+    energy_rms_long: Optional[float]
     energy_ewma: Optional[float]
     drift: Optional[float]
     efficiency_ratio: Optional[float]
@@ -164,7 +165,7 @@ def calculate(closes: Sequence[object], sessions: Sequence[object],
             else None
         )
         result.append(Metrics(
-            current_return, dispersion, rms_long, ewma[index], drift,
+            current_return, dispersion, rms_short, rms_long, ewma[index], drift,
             efficiency, pressure, effective, ratio
         ))
     return result
