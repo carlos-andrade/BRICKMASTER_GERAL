@@ -1,0 +1,284 @@
+{
+PROJETO: BRICKMASTER RAIZ
+INDICADOR: BM_VOL_DIRECIONAL_60K
+VERSAO: V1.0 — PRIMEIRA IMPLEMENTACAO NTSL EXPERIMENTAL
+ESCOPO: GRAFICO 60K TRADES; INDICADOR DESCRITIVO ISOLADO
+BASE: ESPECIFICACAO MATEMATICA BM_VOL_DIRECIONAL_60K V3.1
+MANUAL: NTSL 4.4 — 03-08-2026
+
+IMPORTANTE:
+- Nao envia ordens, nao gera sinais e nao controla risco.
+- Uma observacao corresponde ao fechamento de uma barra do grafico.
+- Janelas limitadas a 20 retornos nesta primeira versao.
+- MAD e RMS usam retornos anteriores; Drift e ER incluem o retorno atual.
+- EWMA foi deliberadamente omitida nesta V1.0.
+- A compilacao no Profit ainda precisa ser realizada pelo usuario.
+}
+
+input
+  Modo(1);
+  JanelaMAD(20);
+  JanelaDrift(10);
+  JanelaER(10);
+  JanelaRMSCurto(5);
+  JanelaRMSLongo(20);
+
+var
+  Retornos : array[1..20] of Float;
+  Ordenados : array[1..20] of Float;
+  Desvios : array[1..20] of Float;
+  i, j : Integer;
+  QtdRetornos : Integer;
+  QtdAntes : Integer;
+  IndiceMediana : Integer;
+  Troca : Float;
+  Soma : Float;
+  SomaAbs : Float;
+  SomaQuadrados : Float;
+  Mediana : Float;
+  MedianaDesvios : Float;
+  MADValor : Float;
+  RMSCurto : Float;
+  RMSLongo : Float;
+  DriftValor : Float;
+  ERValor : Float;
+  Pressao : Float;
+  VRValor : Float;
+  RetornoAtual : Float;
+  ValorPlot : Float;
+  Disponivel : Boolean;
+  SessaoNova : Boolean;
+  RetornoValido : Boolean;
+begin
+  Disponivel := False;
+  ValorPlot := 0;
+
+  if (Modo < 1) or (Modo > 8) or
+     (JanelaMAD < 2) or (JanelaMAD > 20) or
+     (JanelaDrift < 1) or (JanelaDrift > 20) or
+     (JanelaER < 1) or (JanelaER > 20) or
+     (JanelaRMSCurto < 1) or (JanelaRMSCurto > 20) or
+     (JanelaRMSLongo < 2) or (JanelaRMSLongo > 20) or
+     (JanelaRMSCurto > JanelaRMSLongo) then
+  begin
+    NoPlot(1);
+  end
+  else
+  begin
+    SessaoNova := False;
+    if CurrentBar() = 1 then
+      SessaoNova := True
+    else if Date() <> Date[1] then
+      SessaoNova := True;
+
+    if SessaoNova then
+    begin
+      QtdRetornos := 0;
+      for i := 1 to 20 do
+        Retornos[i] := 0;
+    end;
+
+    QtdAntes := QtdRetornos;
+
+    RetornoAtual := 0;
+    RetornoValido := False;
+    if (not SessaoNova) and (Close > 0) and (Close[1] > 0) then
+    begin
+      RetornoAtual := 100 * Log(Close / Close[1]);
+      RetornoValido := True;
+    end
+    else if not SessaoNova then
+    begin
+      { Dado invalido quebra a continuidade; nao inserir retorno zero sintetico. }
+      QtdRetornos := 0;
+      for i := 1 to 20 do
+        Retornos[i] := 0;
+    end;
+
+    { MAD: janela de retornos anteriores, sem incluir a barra corrente. }
+    MADValor := 0;
+    if QtdAntes >= JanelaMAD then
+    begin
+      for i := 1 to JanelaMAD do
+        Ordenados[i] := Retornos[i];
+
+      for i := 1 to JanelaMAD - 1 do
+        for j := 1 to JanelaMAD - i do
+          if Ordenados[j] > Ordenados[j + 1] then
+          begin
+            Troca := Ordenados[j];
+            Ordenados[j] := Ordenados[j + 1];
+            Ordenados[j + 1] := Troca;
+          end;
+
+      IndiceMediana := JanelaMAD / 2;
+      if Mod(JanelaMAD, 2) = 0 then
+        Mediana := (Ordenados[IndiceMediana] + Ordenados[IndiceMediana + 1]) / 2
+      else
+      begin
+        IndiceMediana := (JanelaMAD + 1) / 2;
+        Mediana := Ordenados[IndiceMediana];
+      end;
+
+      for i := 1 to JanelaMAD do
+        Desvios[i] := Abs(Retornos[i] - Mediana);
+
+      for i := 1 to JanelaMAD - 1 do
+        for j := 1 to JanelaMAD - i do
+          if Desvios[j] > Desvios[j + 1] then
+          begin
+            Troca := Desvios[j];
+            Desvios[j] := Desvios[j + 1];
+            Desvios[j + 1] := Troca;
+          end;
+
+      IndiceMediana := JanelaMAD / 2;
+      if Mod(JanelaMAD, 2) = 0 then
+        MedianaDesvios := (Desvios[IndiceMediana] + Desvios[IndiceMediana + 1]) / 2
+      else
+      begin
+        IndiceMediana := (JanelaMAD + 1) / 2;
+        MedianaDesvios := Desvios[IndiceMediana];
+      end;
+
+      MADValor := 1.4826 * MedianaDesvios;
+    end;
+
+    { RMS curto e longo: calculados sobre retornos anteriores. }
+    RMSCurto := 0;
+    RMSLongo := 0;
+    if QtdAntes >= JanelaRMSCurto then
+    begin
+      SomaQuadrados := 0;
+      for i := 1 to JanelaRMSCurto do
+        SomaQuadrados := SomaQuadrados + Retornos[i] * Retornos[i];
+      RMSCurto := Sqrt(SomaQuadrados / JanelaRMSCurto);
+    end;
+
+    if QtdAntes >= JanelaRMSLongo then
+    begin
+      SomaQuadrados := 0;
+      for i := 1 to JanelaRMSLongo do
+        SomaQuadrados := SomaQuadrados + Retornos[i] * Retornos[i];
+      RMSLongo := Sqrt(SomaQuadrados / JanelaRMSLongo);
+    end;
+
+    { Insere o retorno da barra atual depois das metricas estritamente anteriores. }
+    if RetornoValido then
+    begin
+      for i := 20 downto 2 do
+        Retornos[i] := Retornos[i - 1];
+      Retornos[1] := RetornoAtual;
+      if QtdRetornos < 20 then
+        QtdRetornos := QtdRetornos + 1;
+    end;
+
+    { Drift e ER incluem o retorno da barra atual. }
+    DriftValor := 0;
+    ERValor := 0;
+    if QtdRetornos >= JanelaDrift then
+    begin
+      Soma := 0;
+      for i := 1 to JanelaDrift do
+        Soma := Soma + Retornos[i];
+      DriftValor := Soma / JanelaDrift;
+    end;
+
+    if QtdRetornos >= JanelaER then
+    begin
+      Soma := 0;
+      SomaAbs := 0;
+      for i := 1 to JanelaER do
+      begin
+        Soma := Soma + Retornos[i];
+        SomaAbs := SomaAbs + Abs(Retornos[i]);
+      end;
+      if SomaAbs = 0 then
+        ERValor := 0
+      else
+        ERValor := Abs(Soma) / SomaAbs;
+    end;
+
+    Pressao := 0;
+    if (QtdRetornos >= JanelaDrift) and (MADValor > 0) then
+      Pressao := DriftValor / MADValor;
+
+    VRValor := 0;
+    if (RMSLongo > 0) and (QtdRetornos >= JanelaRMSLongo) then
+      VRValor := RMSCurto / RMSLongo;
+
+    { Seleciona uma metrica por vez para evitar misturar escalas. }
+    if Modo = 1 then
+    begin
+      if RetornoValido then
+      begin
+        ValorPlot := RetornoAtual;
+        Disponivel := True;
+      end;
+    end
+    else if Modo = 2 then
+    begin
+      if QtdAntes >= JanelaMAD then
+      begin
+        ValorPlot := MADValor;
+        Disponivel := True;
+      end;
+    end
+    else if Modo = 3 then
+    begin
+      if QtdAntes >= JanelaRMSCurto then
+      begin
+        ValorPlot := RMSCurto;
+        Disponivel := True;
+      end;
+    end
+    else if Modo = 4 then
+    begin
+      if QtdAntes >= JanelaRMSLongo then
+      begin
+        ValorPlot := RMSLongo;
+        Disponivel := True;
+      end;
+    end
+    else if Modo = 5 then
+    begin
+      if QtdRetornos >= JanelaDrift then
+      begin
+        ValorPlot := DriftValor;
+        Disponivel := True;
+      end;
+    end
+    else if Modo = 6 then
+    begin
+      if QtdRetornos >= JanelaER then
+      begin
+        ValorPlot := ERValor;
+        Disponivel := True;
+      end;
+    end
+    else if Modo = 7 then
+    begin
+      if (QtdRetornos >= JanelaDrift) and (MADValor > 0) then
+      begin
+        ValorPlot := Pressao;
+        Disponivel := True;
+      end;
+    end
+    else if Modo = 8 then
+    begin
+      if (QtdAntes >= JanelaRMSLongo) and (RMSLongo > 0) then
+      begin
+        ValorPlot := VRValor;
+        Disponivel := True;
+      end;
+    end;
+
+    if Disponivel then
+      Plot(ValorPlot)
+    else
+      NoPlot(1);
+  end;
+end;
+
+{ SHA256_CANONICO: b5601057b2d23c2c91d1c1ef4c8346d21524896d01d0c62936116f29d492f99a
+  COMMIT_REFERENCIA: aa55c559e004fbed2881f583753ae18ea8d3e901 }
