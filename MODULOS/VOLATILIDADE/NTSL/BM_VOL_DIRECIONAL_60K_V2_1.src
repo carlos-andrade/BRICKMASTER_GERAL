@@ -1,0 +1,80 @@
+// BRICKMASTER RAIZ
+// ID: BM_VOL_DIRECIONAL_60K_002
+// V2.1 — impulso direcional normalizado por EWMA + EMA(25) diaria.
+// Grafico-alvo: 60K trades. Nao usar em grafico de ticks ou Renko.
+// Positivo: movimento comprador relativo a volatilidade anterior.
+// Negativo: movimento vendedor relativo a volatilidade anterior.
+// A primeira barra de cada data civil nao calcula retorno entre sessoes.
+// A EWMA usa retornos anteriores; o retorno atual nao entra no denominador.
+// A EMA(25) suaviza o impulso direcional e reinicia a cada nova data civil.
+// Sem ordens, sem alertas e sem decisao operacional.
+// Referencia: Manual NTSL 4.4.
+
+var
+  periodoEWMA : Integer;
+  periodoEMA : Integer;
+  alphaEMA : Float;
+  retornoLog : Float;
+  retornoQuadrado : Float;
+  varianciaAnterior : Float;
+  impulsoNormalizado : Float;
+  emaDirecional : Float;
+
+begin
+  periodoEWMA := 20;
+  periodoEMA := 25;
+  alphaEMA := 2.0 / (periodoEMA + 1);
+
+  retornoLog := 0;
+  retornoQuadrado := 0;
+  varianciaAnterior := 0;
+  impulsoNormalizado := 0;
+  emaDirecional := 0;
+
+  if (Date = Date[1]) and (Close > 0) and (Close[1] > 0) then
+    retornoLog := Log(Close / Close[1]) * 100;
+
+  retornoQuadrado := retornoLog * retornoLog;
+
+  // EWMA equivalente a MediaExp(periodoEWMA), deslocada uma barra.
+  // Usa somente retornos anteriores para evitar incorporar o choque atual.
+  if (CurrentBar() > periodoEWMA + 1) then
+    varianciaAnterior := MediaExp(periodoEWMA, retornoQuadrado)[1];
+
+  if (varianciaAnterior > 0) and (CurrentBar() > periodoEWMA + 1) then
+    impulsoNormalizado := retornoLog / Sqrt(varianciaAnterior)
+  else
+    impulsoNormalizado := 0;
+
+  // EMA(25) recursiva do impulso. A primeira barra de cada data reinicia
+  // a serie no valor corrente; nunca utiliza a EMA do dia anterior.
+  if (CurrentBar() = 1) or (Date <> Date[1]) then
+    emaDirecional := impulsoNormalizado
+  else
+    emaDirecional := (alphaEMA * impulsoNormalizado) +
+                     ((1 - alphaEMA) * emaDirecional[1]);
+
+  // Histograma direcional original, preservado.
+  Plot(impulsoNormalizado);
+  SetPlotType(1, 1);
+  SetPlotWidth(1, 3);
+
+  if (impulsoNormalizado > 0) then
+    SetPlotColor(1, clGreen)
+  else if (impulsoNormalizado < 0) then
+    SetPlotColor(1, clRed)
+  else
+    SetPlotColor(1, clGray);
+
+  // Linha horizontal de referencia.
+  Plot2(0);
+  SetPlotType(2, 0);
+  SetPlotColor(2, clGray);
+  SetPlotWidth(2, 1);
+
+  // Linha EMA(25), reiniciada diariamente.
+  Plot3(emaDirecional);
+  SetPlotType(3, 0);
+  SetPlotColor(3, clYellow);
+  SetPlotWidth(3, 2);
+end;
